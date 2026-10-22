@@ -23,6 +23,7 @@ public import Other.Algebra.Homology.DerivedCategory.MappingConeConnectingNatura
 public import Other.Algebra.Homology.HomComplexPostcompNaturality
 public import Other.Algebra.Homology.HomComplexShiftNaturality
 public import Other.Algebra.Homology.LinearDual
+public import Other.AlgebraicGeometry.CMAbelianVarieties
 public import Other.AlgebraicGeometry.ClosedImmersion.HolomorphicCharts
 public import Other.AlgebraicGeometry.ClosedImmersion.NormalTransitionDerivative
 public import Other.AlgebraicGeometry.ClosedImmersion.PointNormalCoordinates
@@ -186,6 +187,7 @@ public import Other.Geometry.Manifold.Orientation
 public import Other.LinearAlgebra.ComplexOrientation
 public import Other.LinearAlgebra.HodgeStructure
 public import Other.Mathlib.Algebra.Homology.StupidTruncation
+public import Other.Mathlib.CategoryTheory.Monoidal.Cartesian.Endomorphism
 public import Other.RingTheory.AlgebraicNonvanishing
 public import Other.RingTheory.IntegralPrimitiveElement
 public import Other.RingTheory.RegularLocalQuotientKernel
