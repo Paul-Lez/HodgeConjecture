@@ -1,0 +1,149 @@
+# Rational Lefschetz (1, 1)
+
+This development proves the unconditional theorem `lefschetzOneOne` in
+`Other/AlgebraicGeometry/LefschetzOneOne.lean`. Its type directly states that every rational
+degree-two Hodge class on a smooth projective integral complex scheme is algebraic. The proof
+contains no `sorry` or added axiom.
+
+## Goal
+
+The repository's target is stated directly by `lefschetzOneOne` in
+[`Other/AlgebraicGeometry/LefschetzOneOne.lean`](../Other/AlgebraicGeometry/LefschetzOneOne.lean):
+
+```lean
+∀ (X : Over (Spec ↧ℂ)) [IsIntegral X.left] [Smooth X.hom] [IsProjective X.hom],
+  Hdg^1(X; ℚ) ≤ algebraicCycleClassSpan X 1
+```
+
+There is no separate `Prop` abbreviation for this statement. The proof calls the fixed-variety
+reduction `exists_rationalSheafCycleClassOnCycles_eq_of_obligations`, which produces:
+
+```lean
+∀ (X : Over (Spec ↧ℂ)) [IsIntegral X.left] [Smooth X.hom] [IsProjective X.hom]
+  (α : H^2(X; ℚ)), α ∈ Hdg^1(X; ℚ) →
+    ∃ D : TensorProduct ℤ ℚ (codimensionCycleSubgroup X.left 1),
+      rationalSheafCycleClassOnCycles { scheme := X.left, structureMap := X.hom } 1 D = α
+```
+
+The final line applies `rationalSheafCycleClassOnCycles_mem_algebraicCycleClassSpan` to this
+cycle. Thus the theorem has the canonical target type without a `HodgeConjecture` hypothesis or
+comparison axiom.
+
+## PR split
+
+[The stack through PR9](https://github.com/Paul-Lez/HodgeConjecture/pull/9) contains the analytic
+construction, denominator clearing, and the divisor–Chern comparison.
+[PR230](https://github.com/Paul-Lez/HodgeConjecture/pull/230) isolates the adapted Oka dependency.
+[PR228](https://github.com/Paul-Lez/HodgeConjecture/pull/228) is stacked on PR230 and adds the
+project-specific proper-GAGA comparison in `GAGAProper.lean` and the final theorem in
+`LefschetzOneOne.lean`.
+
+The divisor–Chern comparison takes an algebraic line bundle and its analytic identification as
+inputs. The uniform comparison is proved without GAGA by
+`hasDivisorClassOfCartierData` in `ChernRelativeFinalAssembly.lean`; its proof route is in
+[DIVISOR_HANDOFF.md](DIVISOR_HANDOFF.md).
+
+`scripts/CheckLefschetzOneOneAxioms.lean` is the build-enforced axiom boundary for the exported
+theorem.
+
+## What is proved
+
+Names are in `AlgebraicGeometry.ComplexPoint` unless indicated.
+
+| Files | Result |
+| --- | --- |
+| `Other/AlgebraicGeometry/LefschetzOneOne.lean` | Direct statement and unconditional proof of `lefschetzOneOne`. |
+| `Other/AlgebraicGeometry/Cycle/SheafClass.lean` | `rationalSheafCycleClassOnCycles_mem_algebraicCycleClassSpan`. |
+| `Other/Geometry/Manifold/HolomorphicLogarithm.lean` | Local holomorphic logarithms; local integer kernel of `exp(2πiz)`. |
+| `Other/AlgebraicGeometry/HolomorphicExponential.lean`, `HolomorphicExponentialSequence.lean` | `holomorphicExponentialSequence_shortExact`: `0 → ℤ → 𝒪 → 𝒪ˣ → 0` on the analytic space. |
+| `Other/AlgebraicGeometry/HolomorphicFirstChernClass.lean`, `HolomorphicFirstChernClassExactness.lean` | The connecting map `Ext¹(ℤ, 𝒪ˣ) → Ext²(ℤ, ℤ)` and `exists_holomorphicFirstChernClass_iff`. |
+| `Other/AlgebraicGeometry/HolomorphicZeroForms.lean`, `HolomorphicHodgeProjection.lean` | The projection to `H²(𝒪)` kills `F¹`; `hodgeClass_one_toHolomorphicFunctionCohomology_eq_zero`. |
+| `Other/AlgebraicGeometry/AnalyticSheafCohomologyExt.lean` | `analyticSheafCohomologyEquivExt`, natural in coefficient maps. |
+| `Other/AlgebraicGeometry/IntegralCohomology.lean`, `HolomorphicIntegralHodgeClass.lean` | `sheafCohomologyEquivExt`, `integralToRationalCohomology`, `exists_holomorphicFirstChernClass_of_integral_hodgeClass`. |
+| `Other/CategoryTheory/Abelian/ExtOneRepresentative.lean` | `Abelian.Ext.exists_shortExact`. |
+| `Other/AlgebraicTopology/SheafExtensionCocycle.lean`, `SheafExtensionLocalLifts.lean` | Local lifts through a sheaf epimorphism and their cocycles. |
+| `Other/AlgebraicGeometry/HolomorphicUnitExtensionHodgeClass.lean` | `exists_holomorphicUnitExtension_of_integral_hodgeClass`: an extension `E` with `E.firstChernClass = α`. |
+| `Other/AlgebraicGeometry/HolomorphicUnitTransition.lean`, `HolomorphicLineBundleOfExtension.lean` | Holomorphic unit transition functions and `E.lineBundleCore`. |
+| `Other/AlgebraicGeometry/HolomorphicLineBundleSections.lean`, `HolomorphicLineBundleModule.lean` | The sheaf of holomorphic sections and `E.sectionSheafOfModules`. |
+| `Other/AlgebraicGeometry/HolomorphicLineBundleCoordinates.lean`, `HolomorphicLineBundleInvertible.lean` | Local coordinate isomorphisms; `E.sectionSheafOfModules_isInvertible`. |
+| `Other/AlgebraicGeometry/RegularFunctionsHolomorphic.lean` | `regularToHolomorphicSheaf`, the structure-sheaf map over `underlyingContinuousMap`. |
+| `Other/AlgebraicGeometry/AnalytificationModules.lean` | `moduleAnalytification`, its adjunction and `moduleAnalytificationUnitIso`. |
+| `Other/AlgebraicGeometry/HolomorphicAnalytificationLocalIso.lean`, `GAGAProper.lean` | Comparison with Oka's canonical analytification; coherent and line-bundle algebraization. |
+| `Other/LinearAlgebra/RationalDenominators.lean`, `Other/Algebra/Homology/RationalCochainDenominators.lean` | Denominator clearing for finitely generated abelian groups and for homology. |
+| `Other/AlgebraicGeometry/ChernRelativeFinalAssembly.lean` | `hasDivisorClassOfCartierData`: the uniform divisor–Chern identity. |
+| `Other/AlgebraicGeometry/LefschetzOneOneObligations.lean`, `Other/AlgebraicGeometry/LefschetzOneOneReduction.lean` | The reduction inputs and the fixed-variety reduction theorem. |
+
+## Discharged obligations
+
+[`Other/AlgebraicGeometry/LefschetzOneOneObligations.lean`](../Other/AlgebraicGeometry/LefschetzOneOneObligations.lean)
+states, for a single smooth projective integral complex variety `X`:
+
+1. `HasIntegralDenominatorClearing X`: for every `α : H^2(X; ℚ)` there are `m ≠ 0`
+   and `β : H^2(X; ℤ)` with `integralToRationalCohomology X 2 β = m • α`.
+   **Discharged.** `Other/AlgebraicGeometry/ProjectiveFiniteHomology.lean`
+   proves `hasIntegralDenominatorClearing X` for every smooth projective integral complex
+   variety: the analytic space is a compact Hausdorff real `C^∞` manifold
+   (`ComplexPointRealManifold.lean`), a compact manifold embeds in a Euclidean space as a retract
+   of an open neighbourhood (`Other/Geometry/Manifold/TubularNeighbourhood.lean`, proved through a
+   uniform reach estimate for nearest points, with `ChartDifferential.lean` and
+   `NormalReach.lean`), and compact neighbourhood retracts have finitely generated integral
+   singular homology (`Other/AlgebraicTopology/RetractFiniteHomology.lean`, via a finite good cover
+   of a union of balls). Thus the denominator-clearing input to the final reduction is
+   unconditional.
+2. `HasAlgebraicModel X`: for every `E : HolomorphicUnitExtension X (dim X.left)` there is an
+   invertible `L : X.left.Modules` with `(moduleAnalytification X (dim X.left)).obj L ≅
+   E.sectionSheafOfModules`. This is projective GAGA for line bundles. Its extension-free
+   form `AnalyticLineBundlesAlgebraize X` (every invertible analytic sheaf is the
+   analytification of an invertible algebraic one) implies it by
+   `hasAlgebraicModel_of_analyticLineBundlesAlgebraize`.
+   **Obligation (2) is discharged.** `GAGAProper.lean` proves
+   `analyticLineBundlesAlgebraize` by identifying the repository's holomorphic space with Oka's
+   analytification, applying proper GAGA to coherent sheaves, and reflecting rank one through
+   faithfully flat stalk maps.
+3. `HasDivisorOfAlgebraicModel X`: such an `L` is represented by `D : codimensionCycleSubgroup X.left 1`
+   with `sheafCycleClassOnCycles (ofOver X) 1 D = integralToRationalCohomology X 2
+   E.firstChernClass`. The algebraic half is proved: every invertible algebraic sheaf is
+   represented by Cartier data (a cover with local equations) whose divisor is a
+   `codimensionCycleSubgroup X.left 1` (`DivisorOfRationalSection.lean`,
+   `InvertibleSheafRationalSection.lean`, `CartierDataOfTrivializingCover.lean`), and
+   `hasDivisorOfAlgebraicModel_of_divisorClass` (`DivisorObligations.lean`) reduces the obligation
+   to `HasDivisorClassOfSomeCartierData X`: the constructed class of the divisor of some Cartier
+   datum representing `L` is the rational first Chern class of `E`.
+   **Obligation (3) is discharged.** `hasDivisorClassOfCartierData` in
+   `ChernRelativeFinalAssembly.lean` proves the stronger uniform comparison.
+   Apply `hasDivisorClassOfSomeCartierData_of_cartierData`, then
+   `hasDivisorOfAlgebraicModel_of_divisorClass`. See
+   [DIVISOR_HANDOFF.md](DIVISOR_HANDOFF.md).
+
+`exists_rationalSheafCycleClassOnCycles_eq_of_obligations` proves the fixed-variety explicit-cycle
+claim from (1) and `HasDivisorOfUnitExtension`, which follows from (2) and (3) by
+`hasDivisorOfUnitExtension_of_algebraicModel`. Its bookkeeping shows that rational Hodge classes
+are stable under integer scaling, integral Hodge classes lift to unit-sheaf extensions, and the
+resulting integral divisor can be divided by the denominator.
+
+All three obligations are discharged. `GAGACoherentReduction.lean` reduces line-bundle GAGA to
+coherent-sheaf algebraization and faithful flatness of analytification on stalks;
+`GAGAProper.lean` supplies both through Oka's proper GAGA development.
+`LefschetzOneOne.lean` supplies all three discharged obligations to that reduction and proves the
+final `lefschetzOneOne` theorem directly.
+
+## Verification
+
+```bash
+lake build
+lake build CheckLefschetzOneOneAxioms
+lake exe lint-style HodgeConjecture Other HodgeGuide
+python3 scripts/check_import_layers.py
+git diff --check
+```
+
+Practical Lean notes from this development:
+
+- Use `type_of%`, not `typeof%`.
+- Name local topology instances uniquely across files.
+- Many sheaf, module and concrete-category aliases need explicit types or application lemmas;
+  the local `backward.isDefEq.respectTransparency` settings are deliberate. In particular
+  `codimensionCycleSubgroup X.left 1` and `CodimensionCycle (ofOver X).scheme 1` agree only after
+  unfolding, so proofs manipulating both use that option.
+- Distinguish `Scheme.Modules` from the generic `SheafOfModules` category, and specify the module
+  universe (`.{0}`) where inferred right-adjoint instances otherwise generalise too far.
