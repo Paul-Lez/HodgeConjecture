@@ -323,7 +323,7 @@ private theorem openCoverPresentation_iota (j : ι) :
 
 private theorem openCoverToSSetObjEquiv_map_apply {Y Z : TopCat}
     (f : Y ⟶ Z) (q : SimplexCategoryᵒᵖ) (x : (TopCat.toSSet.obj Y).obj q)
-    (z : stdSimplex ℝ (Fin (q.unop.len + 1))) :
+    (z : Convexity.StdSimplex ℝ (Fin (q.unop.len + 1))) :
     (TopCat.toSSetObjEquiv Z q) ((TopCat.toSSet.map f).app q x) z =
       f ((TopCat.toSSetObjEquiv Y q x) z) := by
   rfl
@@ -365,7 +365,7 @@ public theorem openCoverOrderedCechMap_app_surjective (n q : SimplexCategoryᵒ�
         (hsmall i)).trans h0)
   let y0Map := TopCat.toSSetObjEquiv (TopCat.of (U (a 0))) q (y 0)
   let aTuple : OpenCoverCechTuple (ι := ι) n := ⟨a, trivial⟩
-  let zMap : C(stdSimplex ℝ (Fin (q.unop.len + 1)),
+  let zMap : C(Convexity.StdSimplex ℝ (Fin (q.unop.len + 1)),
       openCoverTupleIntersection X U aTuple) :=
     { toFun := fun p ↦ ⟨(y0Map p).1, by
         rw [mem_openCoverIntersection_iff]
@@ -568,7 +568,7 @@ public theorem openCoverTupleIntersectionToCechSummand_comp_δ {p : ℕ}
 simplicial set preserves colimits, and the free abelian-group functor is a left adjoint. -/
 public noncomputable instance integralChainsPreservesCoproducts (κ : Type) :
     PreservesColimitsOfShape (Discrete κ)
-      ((SSet.chainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of ℤ)) := by
+      ((SSet.chainComplexFunctor.{0} AddCommGrpCat.{0}).obj (AddCommGrpCat.of ℤ)) := by
   apply HomologicalComplex.preservesColimitsOfShape_of_eval
   intro q
   let adj := sigmaConstAdj (AddCommGrpCat.of ℤ)
@@ -585,15 +585,11 @@ public noncomputable instance integralChainsPreservesCoproducts (κ : Type) :
 the coproduct of simplicial sets. -/
 public def integralChainsCoproductDiagramIso {κ : Type} (Y : κ → SSet) :
     Discrete.functor (fun i ↦
-      ((SSet.chainComplexFunctor AddCommGrpCat).obj
+      ((SSet.chainComplexFunctor.{0} AddCommGrpCat.{0}).obj
         (AddCommGrpCat.of ℤ)).obj (Y i)) ≅
       Discrete.functor Y ⋙
-        (SSet.chainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of ℤ) :=
-  NatIso.ofComponents (fun _ ↦ Iso.refl _) (by
-    rintro ⟨A⟩ ⟨B⟩ ⟨⟨h⟩⟩
-    change A = B at h
-    subst B
-    simp)
+        (SSet.chainComplexFunctor.{0} AddCommGrpCat.{0}).obj (AddCommGrpCat.of ℤ) :=
+  Discrete.natIso fun _ ↦ Iso.refl _
 
 @[simp]
 public theorem integralChainsCoproductDiagramIso_hom_app {κ : Type}
@@ -604,7 +600,7 @@ public theorem integralChainsCoproductDiagramIso_hom_app {κ : Type}
 public def integralChainsCoproductIso {κ : Type} (Y : κ → SSet) :
     (∐ fun i ↦ (Y i).chainComplex (AddCommGrpCat.of ℤ)) ≅
       (∐ Y).chainComplex (AddCommGrpCat.of ℤ) := by
-  let F := (SSet.chainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of ℤ)
+  let F := (SSet.chainComplexFunctor.{0} AddCommGrpCat.{0}).obj (AddCommGrpCat.of ℤ)
   exact (HasColimit.isoOfNatIso (integralChainsCoproductDiagramIso Y)).trans
     (preservesColimitIso F (Discrete.functor Y)).symm
 
@@ -631,7 +627,7 @@ public def openCoverOrderedCechColumnIso (p : ℕ) :
       (integralCechBicomplex (Arrow.mk (coverSmallPresentation X U))).X p :=
   integralChainsCoproductIso
       (openCoverOrderedIntersectionSSet X U p) ≪≫
-    ((SSet.chainComplexFunctor AddCommGrpCat).obj
+    ((SSet.chainComplexFunctor.{0} AddCommGrpCat.{0}).obj
       (AddCommGrpCat.of ℤ)).mapIso
         (openCoverOrderedCechIso X U (Opposite.op (SimplexCategory.mk p)))
 
@@ -651,7 +647,7 @@ public theorem openCoverOrderedCechColumnIso_hom_ι (p : ℕ)
         (AddCommGrpCat.of ℤ)) a ≫
       ((integralChainsCoproductIso
           (openCoverOrderedIntersectionSSet X U p)).hom ≫
-        ((SSet.chainComplexFunctor AddCommGrpCat).obj
+        ((SSet.chainComplexFunctor.{0} AddCommGrpCat.{0}).obj
           (AddCommGrpCat.of ℤ)).map
             (openCoverOrderedCechIso X U
               (Opposite.op (SimplexCategory.mk p))).hom) = _
@@ -782,7 +778,7 @@ public theorem openCoverTupleCechSummandChainMap_comp_face (p : ℕ)
         openCoverTupleCechSummandChainMap X U p (openCoverCechTupleFace a i) := by
   rw [openCoverIntersectionChainModels_face_eq]
   have h := congrArg
-    (fun f ↦ ((SSet.chainComplexFunctor AddCommGrpCat).obj
+    (fun f ↦ ((SSet.chainComplexFunctor.{0} AddCommGrpCat.{0}).obj
       (AddCommGrpCat.of ℤ)).map f)
     (openCoverTupleIntersectionToCechSummand_comp_δ X U a i).symm
   simpa only [openCoverTupleCechSummandChainMap,

@@ -7,6 +7,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 /-!
@@ -81,11 +82,15 @@ theorem mfderiv_extChartAt_symm_bijective (p : M) {y : F} (hy : y ∈ (extChartA
       (by rwa [hφq]) hB
     rw [hφq] at h
     rw [← h, h1.mfderiv_eq, mfderiv_id]
+    ext v
+    rfl
   have e2 : (mfderiv I 𝓘(ℝ, F) φ q).comp (mfderiv 𝓘(ℝ, F) I φ.symm y)
       = ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, F) y) := by
     have h := mfderiv_comp (I := 𝓘(ℝ, F)) (I' := I) (I'' := 𝓘(ℝ, F)) y (f := φ.symm) (g := φ)
       hB hA
     rw [← h, h2.mfderiv_eq, mfderiv_id]
+    ext v
+    rfl
   have key2 : ∀ v : F, (mfderiv I 𝓘(ℝ, F) φ q) ((mfderiv 𝓘(ℝ, F) I φ.symm y) v) = v :=
     fun v => DFunLike.congr_fun e2 v
   have key1 : ∀ v : TangentSpace I q,
@@ -108,12 +113,9 @@ theorem fderiv_comp_extChartAt_symm_apply {e : M → E} (he : ContMDiff I 𝓘(�
     fderiv ℝ (e ∘ (extChartAt I p).symm) y u
       = mfderivNormed I e ((extChartAt I p).symm y)
           (mfderiv 𝓘(ℝ, F) I (extChartAt I p).symm y u) := by
-  have h : fderiv ℝ (e ∘ (extChartAt I p).symm) y
-      = (mfderiv I 𝓘(ℝ, E) e ((extChartAt I p).symm y)).comp
-          (mfderiv 𝓘(ℝ, F) I (extChartAt I p).symm y) := by
-    rw [← mfderiv_eq_fderiv]
-    exact mfderiv_comp y (he.mdifferentiableAt (by simp))
-      (mdifferentiableAt_extChartAt_symm p hy)
+  have h := mfderiv_comp y (he.mdifferentiableAt (by simp))
+    (mdifferentiableAt_extChartAt_symm p hy)
+  rw [mfderiv_eq_fderiv] at h
   exact DFunLike.congr_fun h u
 
 /-- The image of the derivative of `e` read in a chart is exactly the image of `mfderiv e`. -/

@@ -77,6 +77,7 @@ public import Other.AlgebraicGeometry.Cycle.Component.BorelMoore
 public import Other.AlgebraicGeometry.Cycle.Component.ClosedPointDimension
 public import Other.AlgebraicGeometry.Cycle.Component.CoclassNonzero
 public import Other.AlgebraicGeometry.Cycle.Component.GenericPoint
+public import Other.AlgebraicGeometry.Cycle.Component.InjectiveModelClass
 public import Other.AlgebraicGeometry.Cycle.Component.LocalGenerator
 public import Other.AlgebraicGeometry.Cycle.Component.LocalOrientation
 public import Other.AlgebraicGeometry.Cycle.Component.LocalOrientationCoherence
@@ -89,6 +90,7 @@ public import Other.AlgebraicGeometry.Cycle.Component.PointPurity
 public import Other.AlgebraicGeometry.Cycle.Component.RegularImmersion
 public import Other.AlgebraicGeometry.Cycle.Component.SmoothSupportCoclassSection
 public import Other.AlgebraicGeometry.Cycle.Component.SmoothSupportOpenImage
+public import Other.AlgebraicGeometry.Cycle.Component.SupportSectionRestrictionIso
 public import Other.AlgebraicGeometry.Cycle.FundamentalClass
 public import Other.AlgebraicGeometry.Cycle.Local.LocalHomology
 public import Other.AlgebraicGeometry.Cycle.Local.Purity

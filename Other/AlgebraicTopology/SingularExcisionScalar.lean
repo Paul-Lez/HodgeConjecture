@@ -17,6 +17,7 @@ module
 
 public import HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.CoverSmall
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
 
 import HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.OpenCover
 
@@ -417,13 +418,9 @@ def coverSmallScalarSingularChainInclusion :
   SSet.chainComplexMap (coverSmallSingularSubcomplex X U).ι (ModuleCat.of R R)
 
 instance coverSmallScalarSingularChainInclusion_mono :
-    Mono (coverSmallScalarSingularChainInclusion R X U) := by
-  dsimp [coverSmallScalarSingularChainInclusion, SSet.chainComplexMap,
-    SSet.chainComplexFunctor]
-  apply +allowSynthFailures Functor.map_mono
-  apply +allowSynthFailures Functor.map_mono
-  dsimp [SSet, SimplicialObject.whiskering, SimplicialObject]
-  infer_instance
+    Mono (coverSmallScalarSingularChainInclusion R X U) :=
+  inferInstanceAs (Mono (SSet.chainComplexMap
+    (SSet.Subcomplex.pair (coverSmallSingularSubcomplex X U)).hom (ModuleCat.of R R)))
 
 /-- The proven integral subdivision-and-prism homotopy transports to `R`-coefficients:
 the all-open-cover small-chain theorem with coefficients in `R`. -/

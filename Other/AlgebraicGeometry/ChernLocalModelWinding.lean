@@ -8,6 +8,7 @@ public import Other.AlgebraicGeometry.ChernLocalModel
 public import Other.AlgebraicGeometry.AnalyticSectionOfAlgebraic
 public import Other.AlgebraicGeometry.CartierLocalForm
 public import Other.AlgebraicGeometry.CycleComponentRestrictionInjective
+public import Other.AlgebraicGeometry.Cycle.Component.InjectiveModelClass
 
 /-!
 # The winding-number reduction of the local model of the first Chern class
@@ -361,7 +362,7 @@ def HasChernWindingNaturality : Prop :=
           ∀ (q : ComplexPoint X) (ch : ChernWindingChart X c x (dim X.left) 1 q),
             ch.HasTrivialUnitWinding → ch.NormalizesCoclass hx →
             ch.ComputesClass (c.divisor x)
-              ((cycleComponentSupportedClassNormalizationIso X x hx).hom (γ x))
+              ((cycleComponentInjectiveNormalizationIso X x hx).hom (γ x))
 
 /-- Obligation (a) is no stronger than the target: if the local model holds, then its normalised
 lift makes every normalised winding chart compute the class. Together with

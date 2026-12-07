@@ -36,8 +36,8 @@ theorem germ_equation_not_mem_square_of_component
     (z : ComplexPoint (Over.mk (cycleComponentι X.left x ≫ X.hom)))
     (hz : z.underlying ∈ (cycleComponentι X.left x ≫ X.hom).smoothLocus)
     (hy : cycleComponentι X.left x z.underlying ∈ f.opens)
-    (hgen : Ideal.span ({X.left.presheaf.germ f.opens (cycleComponentι X.left x z.underlying)
-        hy f.equation} : Set
+    (hgen : Ideal.span ({(X.left.presheaf.germ f.opens (cycleComponentι X.left x z.underlying)
+        hy f.equation)} : Set
           (X.left.presheaf.stalk (cycleComponentι X.left x z.underlying))) =
       RingHom.ker ((cycleComponentι X.left x).stalkMap z.underlying).hom) :
     X.left.presheaf.germ f.opens (cycleComponentι X.left x z.underlying)

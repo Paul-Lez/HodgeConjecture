@@ -7,6 +7,7 @@ module
 public import Other.AlgebraicGeometry.Cycle.SheafClass
 public import Other.AlgebraicGeometry.DivisorClassComparison
 public import Other.AlgebraicGeometry.ChernClassRestrictionVanishing
+public import Other.AlgebraicGeometry.Cycle.Component.InjectiveModelClass
 
 /-!
 # Support bookkeeping for the divisor/first-Chern-class comparison
@@ -16,7 +17,7 @@ analytic support `|D|^an` of the divisor*, while the constructed cycle class
 `sheafCycleClassOnCycles` is a finite sum of classes each supported on the analytic support of a
 *single* component. This file provides the bookkeeping that connects the two, entirely inside the
 concrete "supported injective sections" model in which both the constructed component classes
-(`cycleComponentSupportedInjectiveClass`) and `coneForgetSupport`
+(`cycleComponentInjectiveModelClass`) and `coneForgetSupport`
 (`coneSupportAddEquivSupportedInjectiveHomology_forgetSupport`) are already expressed.
 
 * `SupportedInjectiveHomology X S n` — the supported group itself, abbreviating the homology of
@@ -52,7 +53,7 @@ attribute [local instance] isNoetherian_of_isProjective
 /-! ### The supported injective model and its support functoriality -/
 
 /-- Rational cohomology with support in a closed analytic set `S`, in the concrete model used by
-`cycleComponentSupportedInjectiveClass`: the homology of the global sections of the `S`-supported
+`cycleComponentInjectiveModelClass`: the homology of the global sections of the `S`-supported
 part of the ambient rational injective resolution. -/
 abbrev SupportedInjectiveHomology (S : Closeds (ComplexPoint X)) (n : ℤ) :=
   ((((TopCat.Sheaf.supportEvaluation (TopCat.of (ComplexPoint X)) ⊤).mapHomologicalComplex

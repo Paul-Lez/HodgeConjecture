@@ -10,6 +10,7 @@ public import Other.AlgebraicGeometry.ChernWindingLocalFormObstruction
 public import Other.AlgebraicGeometry.Cycle.Component.PointClassNormalization
 public import Other.AlgebraicTopology.Sheaf.CohomologySectionNaturality
 public import HodgeConjecture.Lemmas.AlgebraicTopology.Support.SectionRestrictionCone
+public import Other.AlgebraicGeometry.Cycle.Component.InjectiveModelClass
 
 /-! Restriction and component isolation for supported local sections. -/
 
@@ -141,7 +142,7 @@ theorem normalizedComponentSection_restrict_eq_zero_of_le_compl
     (hWS : W ≤ (cycleComponentAnalyticClosedSupport X x).compl) :
     (supportRelativeCohomologySheaf (TopCat.of (ComplexPoint X))
         (cycleComponentSupport X x) (2 * 1)).obj.map (homOfLE hWU).op
-      ((cycleComponentSupportedClassNormalizationIso X x hx).hom a) = 0 := by
+      ((cycleComponentInjectiveNormalizationIso X x hx).hom a) = 0 := by
   apply AlgebraicTopology.Singular.supportRelativeCohomologySheaf_section_eq_zero
     (TopCat.of (ComplexPoint X)) (cycleComponentSupport X x) (2 * 1)
     (cycleComponentAnalyticClosedSupport X x).isClosed W

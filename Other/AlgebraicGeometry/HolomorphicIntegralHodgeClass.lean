@@ -114,7 +114,7 @@ private theorem integralHodgeClass_toHolomorphicHypercohomology_eq_zero
   have hz := hodgeClass_one_toHolomorphicFunctionCohomology_eq_zero X _ hβ
   dsimp only [deRhamToHolomorphicFunctionCohomology, fieldToDeRhamCohomology,
     integralToRationalCohomology, AddMonoidHom.comp_apply,
-    AddEquiv.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe] at hz
+    AddEquiv.coe_toAddMonoidHom] at hz
   rw [AddEquiv.symm_apply_apply] at hz
   erw [← hypercohomologyMap_comp_apply, ← hypercohomologyMap_comp_apply,
     integerToRationalDeRhamToFunctions, hypercohomologyMap_comp_apply] at hz

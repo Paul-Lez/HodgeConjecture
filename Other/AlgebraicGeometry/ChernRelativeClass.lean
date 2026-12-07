@@ -480,8 +480,7 @@ theorem nonempty_relativeChernComparison (Ω : Opens (TopCat.of (ComplexPoint X)
       dsimp [Triangle.shiftFunctor, CategoryTheory.Functor.mapTriangle, Triangle.mk,
         CochainComplex.mappingCone.triangle]
       rw [hsq]
-      simp
-      rfl)
+      simp)
   · dsimp [Triangle.shiftFunctor] at hc₃
     rw [shiftFunctorComm_eq_refl] at hc₃
     simp only [Triangle.mk_mor₃, Iso.refl_hom, NatTrans.id_app,

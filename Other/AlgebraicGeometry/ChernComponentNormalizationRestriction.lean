@@ -6,6 +6,7 @@ module
 
 public import Other.AlgebraicGeometry.Cycle.Component.PointClassNormalization
 public import Other.AlgebraicGeometry.ChernComponentSectionExtraction
+public import Other.AlgebraicGeometry.Cycle.Component.InjectiveModelClass
 
 set_option maxHeartbeats 1000000
 
@@ -36,12 +37,12 @@ theorem normalizedComponentSection_restrict
     (hWU : W ≤ cycleComponentSmoothSupportAmbientOpen X x) :
     (supportRelativeCohomologySheaf (TopCat.of (ComplexPoint X))
         (cycleComponentSupport X x) (2 * 1)).obj.map (homOfLE hWU).op
-      ((cycleComponentSupportedClassNormalizationIso X x hx).hom a) =
+      ((cycleComponentInjectiveNormalizationIso X x hx).hom a) =
       (complexSupportInjectiveCohomologySheafIsoRelative X
         (cycleComponentAnalyticClosedSupport X x) 2).hom.hom.app (op W)
         (supportedInjectiveLocalSection W (2 : ℤ) a) := by
-  rw [cycleComponentSupportedClassNormalizationIso_hom,
-    cycleComponentSmoothSupportLowestSectionCohomologyIso]
+  rw [cycleComponentInjectiveNormalizationIso_hom,
+    cycleComponentSmoothSupportLowestSectionCohomologyComplexIso]
   change (ConcreteCategory.hom
       ((complexSupportInjectiveCohomologySheafIsoRelative X
           (cycleComponentAnalyticClosedSupport X x) 2).hom.hom.app
@@ -49,7 +50,7 @@ theorem normalizedComponentSection_restrict
         (supportRelativeCohomologySheaf (TopCat.of (ComplexPoint X))
           (↑(cycleComponentAnalyticClosedSupport X x)) 2).obj.map (homOfLE hWU).op))
       ((ConcreteCategory.hom
-        (cycleComponentSmoothSupportLowestSectionCohomologyIso X x hx).hom)
+        (cycleComponentSmoothSupportLowestSectionCohomologyComplexIso X x hx).hom)
         ((ConcreteCategory.hom
           (HomologicalComplex.homologyMap (cycleComponentSupportSectionRestriction X x)
             (2 * (1 : ℤ)))) a)) = _
@@ -57,15 +58,15 @@ theorem normalizedComponentSection_restrict
     ((complexSupportInjectiveCohomologySheafIsoRelative X
       (cycleComponentAnalyticClosedSupport X x) 2).hom.hom.naturality
       (homOfLE hWU).op)
-      ((cycleComponentSmoothSupportLowestSectionCohomologyIso X x hx).hom
+      ((cycleComponentSmoothSupportLowestSectionCohomologyComplexIso X x hx).hom
       ((HomologicalComplex.homologyMap (cycleComponentSupportSectionRestriction X x)
         (2 * (1 : ℤ))) a))
   have hopen :
-      (cycleComponentSmoothSupportLowestSectionCohomologyIso X x hx).hom =
+      (cycleComponentSmoothSupportLowestSectionCohomologyComplexIso X x hx).hom =
         TopCat.Sheaf.sectionCohomologyToSheafSection (TopCat.of (ComplexPoint X))
           (complexSupportInjectiveComplex X (cycleComponentAnalyticClosedSupport X x))
           (2 : ℤ) (cycleComponentSmoothSupportAmbientOpen X x) := by
-    rw [cycleComponentSmoothSupportLowestSectionCohomologyIso,
+    rw [cycleComponentSmoothSupportLowestSectionCohomologyComplexIso,
       TopCat.Sheaf.openRestrictedLowestSectionCohomologyIso_hom]
     change TopCat.Sheaf.sectionCohomologyToSheafSection _ _ (2 * (1 : ℤ)) _ = _
     rfl
@@ -75,7 +76,7 @@ theorem normalizedComponentSection_restrict
           (cycleComponentAnalyticClosedSupport X x)).homology (2 : ℤ)).obj.map
             (homOfLE hWU).op))
         ((ConcreteCategory.hom
-          (cycleComponentSmoothSupportLowestSectionCohomologyIso X x hx).hom)
+          (cycleComponentSmoothSupportLowestSectionCohomologyComplexIso X x hx).hom)
           ((ConcreteCategory.hom
             (HomologicalComplex.homologyMap (cycleComponentSupportSectionRestriction X x)
               (2 * (1 : ℤ)))) a)) =

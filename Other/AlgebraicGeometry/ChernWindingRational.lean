@@ -37,7 +37,7 @@ Consequences: `ChernWinding.hasRationalWindingPeriod` (the obligation of
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Simplicial AlgebraicTopology.Singular
+open CategoryTheory Limits Simplicial AlgebraicTopology.Singular Convexity
 
 namespace ChernWinding
 
@@ -55,16 +55,16 @@ theorem exp_pointLog (y : Y) : Complex.exp (pointLog g y) = g y := Complex.exp_l
 the principal logarithms at its endpoints by an integer multiple of `2πi`. -/
 theorem exists_int_simplexIncrement (σ : (TopCat.toSSet.obj Y) _⦋1⦌) :
     ∃ n : ℤ, simplexIncrement g hg σ =
-      (pointLog g (simplexMap σ (stdSimplex.vertex 1)) -
-        pointLog g (simplexMap σ (stdSimplex.vertex 0))) + (n : ℂ) * twoPiI := by
+      (pointLog g (simplexMap σ (StdSimplex.single 1)) -
+        pointLog g (simplexMap σ (StdSimplex.single 0))) + (n : ℂ) * twoPiI := by
   obtain ⟨L, hL⟩ := exists_expLift (simplexPullback g σ) (simplexPullback_ne_zero g hg σ)
-    (stdSimplex.vertex 0)
+    (StdSimplex.single 0)
   obtain ⟨n₁, hn₁⟩ := Complex.exp_eq_exp_iff_exists_int.1
-    (((hL (stdSimplex.vertex 1)).trans
-      (exp_pointLog g hg (simplexMap σ (stdSimplex.vertex 1))).symm))
+    (((hL (StdSimplex.single 1)).trans
+      (exp_pointLog g hg (simplexMap σ (StdSimplex.single 1))).symm))
   obtain ⟨n₀, hn₀⟩ := Complex.exp_eq_exp_iff_exists_int.1
-    (((hL (stdSimplex.vertex 0)).trans
-      (exp_pointLog g hg (simplexMap σ (stdSimplex.vertex 0))).symm))
+    (((hL (StdSimplex.single 0)).trans
+      (exp_pointLog g hg (simplexMap σ (StdSimplex.single 0))).symm))
   refine ⟨n₁ - n₀, ?_⟩
   rw [simplexIncrement, logIncrement_eq _ _ L hL, hn₁, hn₀]
   push_cast
@@ -76,8 +76,8 @@ def windingIndex (σ : (TopCat.toSSet.obj Y) _⦋1⦌) : ℤ :=
 
 theorem simplexIncrement_eq_pointLog_add_windingIndex (σ : (TopCat.toSSet.obj Y) _⦋1⦌) :
     simplexIncrement g hg σ =
-      (pointLog g (simplexMap σ (stdSimplex.vertex 1)) -
-        pointLog g (simplexMap σ (stdSimplex.vertex 0))) +
+      (pointLog g (simplexMap σ (StdSimplex.single 1)) -
+        pointLog g (simplexMap σ (StdSimplex.single 0))) +
       (windingIndex g hg σ : ℂ) * twoPiI :=
   (exists_int_simplexIncrement g hg σ).choose_spec
 
@@ -140,13 +140,13 @@ theorem windingCochain_eq_coboundary_add_integer :
       ((-1 : ℤ) ^ (i : ℕ) • (TopCat.toSSet.obj Y).ιChainComplex
           ((TopCat.toSSet.obj Y).δ i σ)) ≫ vertexCochainFun (pointLog g) =
         scalarHom (((-1 : ℂ) ^ (i : ℕ) *
-          pointLog g (simplexMap σ (stdSimplex.vertex (i.succAbove 0)))) / twoPiI) := by
+          pointLog g (simplexMap σ (StdSimplex.single (i.succAbove 0)))) / twoPiI) := by
     intro i
     rw [Preadditive.zsmul_comp, ιChainComplex_comp_vertexCochainFun, simplexMap_δ_default]
     rw [show (((-1 : ℂ) ^ (i : ℕ) *
-        pointLog g (simplexMap σ (stdSimplex.vertex (i.succAbove 0)))) / twoPiI) =
+        pointLog g (simplexMap σ (StdSimplex.single (i.succAbove 0)))) / twoPiI) =
       (((-1 : ℤ) ^ (i : ℕ) : ℤ) : ℂ) *
-        (pointLog g (simplexMap σ (stdSimplex.vertex (i.succAbove 0))) / twoPiI) by
+        (pointLog g (simplexMap σ (StdSimplex.single (i.succAbove 0))) / twoPiI) by
       push_cast; ring]
     exact (scalarHom_zsmul _ _).symm
   simp_rw [hterm, ← scalarHomDiv_apply]
@@ -155,11 +155,11 @@ theorem windingCochain_eq_coboundary_add_integer :
   have e1 : (1 : Fin 2).succAbove 0 = 0 := by decide
   rw [Fin.sum_univ_two, e0, e1, scalarHomDiv_apply,
     simplexIncrement_eq_pointLog_add_windingIndex g hg σ]
-  have hsplit : ((pointLog g (simplexMap σ (stdSimplex.vertex 1)) -
-        pointLog g (simplexMap σ (stdSimplex.vertex 0))) +
+  have hsplit : ((pointLog g (simplexMap σ (StdSimplex.single 1)) -
+        pointLog g (simplexMap σ (StdSimplex.single 0))) +
         (windingIndex g hg σ : ℂ) * twoPiI) / twoPiI =
-      ((-1 : ℂ) ^ (0 : ℕ) * pointLog g (simplexMap σ (stdSimplex.vertex 1)) +
-        (-1 : ℂ) ^ (1 : ℕ) * pointLog g (simplexMap σ (stdSimplex.vertex 0))) / twoPiI +
+      ((-1 : ℂ) ^ (0 : ℕ) * pointLog g (simplexMap σ (StdSimplex.single 1)) +
+        (-1 : ℂ) ^ (1 : ℕ) * pointLog g (simplexMap σ (StdSimplex.single 0))) / twoPiI +
       ((windingIndex g hg σ : ℚ) : ℂ) := by
     field_simp
     push_cast

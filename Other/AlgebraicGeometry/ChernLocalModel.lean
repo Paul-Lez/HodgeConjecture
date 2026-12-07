@@ -6,6 +6,7 @@ module
 
 public import Other.AlgebraicGeometry.DivisorClassComparisonSupport
 public import Other.AlgebraicGeometry.CycleClassExtComparison
+public import Other.AlgebraicGeometry.Cycle.Component.InjectiveModelClass
 
 /-!
 # The local model of the first Chern class along a divisor, and the final assembly
@@ -222,7 +223,7 @@ def HasChernLocalModel : Prop :=
           β = ∑ x ∈ cycleComponents X c.divisor,
               componentContribution X (cycleComponents X c.divisor) x ((2 : ℤ)) (γ x) →
           ∀ x ∈ cycleComponents X c.divisor, ∀ hx : coheight x = ((1 : ℕ) : ℕ∞),
-            (cycleComponentSupportedClassNormalizationIso X x hx).hom (γ x) =
+            (cycleComponentInjectiveNormalizationIso X x hx).hom (γ x) =
               (c.divisor x) • cycleComponentSmoothSupportCoclassSection X x hx
 
 /-! ### The assembly -/
@@ -231,18 +232,18 @@ variable {X}
 
 /-- A component piece whose smooth-locus normalisation is `n` times the normal-chart coclass is
 `n` times the constructed supported component class. This is
-`cycleComponentSupportedInjectiveClass_unique` in additive form. -/
-theorem eq_zsmul_cycleComponentSupportedInjectiveClass {x : X.left}
+`cycleComponentInjectiveModelClass_unique` in additive form. -/
+theorem eq_zsmul_cycleComponentInjectiveModelClass {x : X.left}
     (hx : coheight x = ((1 : ℕ) : ℕ∞)) (n : ℤ)
     (a : SupportedInjectiveHomology X (cycleComponentAnalyticClosedSupport X x)
       ((2 : ℤ)))
-    (ha : (cycleComponentSupportedClassNormalizationIso X x hx).hom a =
+    (ha : (cycleComponentInjectiveNormalizationIso X x hx).hom a =
       n • cycleComponentSmoothSupportCoclassSection X x hx) :
-    a = n • cycleComponentSupportedInjectiveClass X x hx := by
-  refine (cycleComponentSupportedClassNormalizationIso X x hx).addCommGroupIsoToAddEquiv.injective ?_
+    a = n • cycleComponentInjectiveModelClass X x hx := by
+  refine (cycleComponentInjectiveNormalizationIso X x hx).addCommGroupIsoToAddEquiv.injective ?_
   rw [map_zsmul]
   exact ha.trans (congrArg (fun t => n • t)
-    (cycleComponentSupportedInjectiveClass_normalization X x hx).symm)
+    (cycleComponentInjectiveModelClass_normalization X x hx).symm)
 
 variable (X)
 
@@ -271,9 +272,9 @@ theorem hasDivisorClassOfCartierData_of_localModel
             cycleComponentSheafClass X x hx else 0) := by
     intro x hxs
     have hx1 : coheight x = ((1 : ℕ) : ℕ∞) := coheight_of_mem_cycleComponents X hxs
-    have hγx : γ x = c.divisor x • cycleComponentSupportedInjectiveClass X x
+    have hγx : γ x = c.divisor x • cycleComponentInjectiveModelClass X x
          hx1 :=
-      eq_zsmul_cycleComponentSupportedInjectiveClass hx1 _ (γ x) (hnorm x hxs hx1)
+      eq_zsmul_cycleComponentInjectiveModelClass hx1 _ (γ x) (hnorm x hxs hx1)
     rw [supportedInjectiveToAmbient_componentContribution X hxs, hγx, map_zsmul, dif_pos hx1]
     congr 1
     rw [cycleComponentSheafClass_eq_injectiveModel]

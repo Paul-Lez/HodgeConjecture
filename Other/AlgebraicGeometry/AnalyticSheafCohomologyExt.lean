@@ -173,7 +173,6 @@ theorem analyticSheafCohomologyEquivExt_add (F : AnalyticAdditiveSheaf X) (n : �
   simp only [Localization.SmallShiftedHom.equiv_comp]
   rw [hypercohomologyEquiv_add X (analyticSheafComplexInt X F) (n : ℤ) α β]
   simp only [ShiftedHom.comp_add, ShiftedHom.add_comp]
-  rfl
 
 /-- The cohomology/Ext comparison, as an isomorphism of abelian groups. -/
 def analyticSheafCohomologyAddEquivExt (F : AnalyticAdditiveSheaf X) (n : ℕ) :

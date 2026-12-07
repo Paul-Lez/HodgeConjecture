@@ -74,14 +74,12 @@ instance isIso_openSheafRestrictionCounit_app (F : Sheaf AddCommGrpCat.{u} (TopC
     change F.obj.map _ ≫ F.obj.map _ = 𝟙 _
     rw [← F.obj.map_comp]
     convert F.obj.map_id _ using 1
-    congr 1
   · apply CategoryTheory.Sheaf.hom_ext_iff.mpr
     apply NatTrans.ext
     funext V
     change F.obj.map _ ≫ F.obj.map _ = 𝟙 _
     rw [← F.obj.map_comp]
     convert F.obj.map_id _ using 1
-    congr 1
 
 set_option linter.style.haveILetI false in
 set_option backward.isDefEq.respectTransparency false in

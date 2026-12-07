@@ -132,8 +132,7 @@ public theorem integralSingularChainComplexObj_isZero_of_not_nonempty
   funext n
   apply Sigma.hom_ext
   rintro a
-  let z : stdSimplex ℝ (Fin (n + 1)) :=
-    ⟨Pi.single 0 1, single_mem_stdSimplex ℝ 0⟩
+  let z : Convexity.StdSimplex ℝ (Fin (n + 1)) := Convexity.StdSimplex.single 0
   exact (hA ⟨(TopCat.toSSetObjEquiv (TopCat.of A) _ a) z⟩).elim
 
 /-- The local nerve space is a point exactly when the intersection is inhabited, and is empty

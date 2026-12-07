@@ -32,15 +32,21 @@ theorem exists_homotopyLift_of_quasiIso_to_isKInjective
     {K I L : CochainComplex C ℤ} [L.IsKInjective]
     (i : K ⟶ I) [QuasiIso i] (f : K ⟶ L) :
     ∃ g : I ⟶ L, Nonempty (Homotopy (i ≫ g) f) := by
-  let Q := HomotopyCategory.quotient C (.up ℤ)
-  obtain ⟨g, hg⟩ := (IsKInjective.Qh_map_bijective (Q.obj I) L).surjective
-    (inv (DerivedCategory.Q.map i) ≫ DerivedCategory.Q.map f)
-  obtain ⟨g, rfl⟩ := Q.map_surjective g
-  change DerivedCategory.Q.map g = inv (DerivedCategory.Q.map i) ≫ DerivedCategory.Q.map f at hg
+  obtain ⟨g, hg⟩ := (IsKInjective.Qh_map_bijective
+    ((HomotopyCategory.quotient C (.up ℤ)).obj I) L).surjective
+    ((DerivedCategory.quotientCompQhIso C).hom.app I ≫ inv (DerivedCategory.Q.map i) ≫
+      DerivedCategory.Q.map f ≫ (DerivedCategory.quotientCompQhIso C).inv.app L)
+  obtain ⟨g, rfl⟩ := (HomotopyCategory.quotient C (.up ℤ)).map_surjective g
+  have hg' : DerivedCategory.Q.map g = inv (DerivedCategory.Q.map i) ≫ DerivedCategory.Q.map f := by
+    rw [← cancel_epi ((DerivedCategory.quotientCompQhIso C).hom.app I),
+      ← DerivedCategory.quotientCompQhIso_hom_naturality, hg]
+    simp
   refine ⟨g, ⟨HomotopyCategory.homotopyOfEq (i ≫ g) f ?_⟩⟩
-  apply (IsKInjective.Qh_map_bijective (Q.obj K) L).injective
-  change DerivedCategory.Q.map (i ≫ g) = DerivedCategory.Q.map f
-  rw [Functor.map_comp, hg, IsIso.hom_inv_id_assoc]
+  apply (IsKInjective.Qh_map_bijective ((HomotopyCategory.quotient C (.up ℤ)).obj K) L).injective
+  refine (cancel_mono ((DerivedCategory.quotientCompQhIso C).hom.app L)).mp ?_
+  rw [DerivedCategory.quotientCompQhIso_hom_naturality,
+    DerivedCategory.quotientCompQhIso_hom_naturality, Functor.map_comp, hg',
+    IsIso.hom_inv_id_assoc]
 
 end CochainComplex
 
@@ -100,7 +106,7 @@ theorem hypercohomologyAddEquivGlobalSectionsOfResolution_naturality_to_kInjecti
   obtain ⟨g, ⟨h⟩⟩ := CochainComplex.exists_homotopyLift_of_quasiIso_to_isKInjective i f
   have he : DerivedCategory.Q.map i ≫ DerivedCategory.Q.map g = DerivedCategory.Q.map f := by
     rw [← Functor.map_comp]
-    exact DerivedCategory.Qh.congr_map (HomotopyCategory.eq_of_homotopy _ _ h)
+    exact DerivedCategory.Q_map_eq_of_homotopy _ h
   have ha : hypercohomologyMap X f n a = hypercohomologyMap X g n (hypercohomologyMap X i n a) := by
     apply (hypercohomologyAddEquivDerived X L n).injective
     simp only [hypercohomologyAddEquivDerived_naturality, Category.assoc,

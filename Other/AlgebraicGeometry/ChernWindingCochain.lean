@@ -7,6 +7,7 @@ module
 public import Other.AlgebraicGeometry.ChernWindingLift
 public import HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Cohomology
 public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffinePrism
 
 /-!
 # The winding cocycle of a nonvanishing continuous function
@@ -22,10 +23,10 @@ homology `H₁(Y; ℚ)` is `ChernWinding.windingPeriod`; it is the winding numbe
 without any sheaf theory.
 
 The construction is elementary: a singular `n`-simplex of `Y` is a continuous map from the convex
-compact set `stdSimplex ℝ (Fin (n + 1))`, which is contractible and locally path connected, so
+compact simplex `StdSimplex ℝ (Fin (n + 1))`, which is contractible and locally path connected, so
 `ChernWinding.logIncrement` applies to it; the cocycle identity for a `2`-simplex `τ` is the
 telescoping of the increments of a single continuous logarithm of `g ∘ τ` between the three
-vertices of `stdSimplex ℝ (Fin 3)`.
+vertices of `StdSimplex ℝ (Fin 3)`.
 
 The functional takes values in `ℂ`, not in `ℚ`: it is *rational* — indeed integral on integral
 cycles — but that is a statement about the periods of the class, isolated separately.  Everything
@@ -34,23 +35,32 @@ proved here holds for an arbitrary topological space `Y`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Simplicial
+open CategoryTheory Limits Simplicial Convexity
 
 namespace ChernWinding
 
 /-! ### The standard topological simplices -/
 
-instance stdSimplexNonempty (n : ℕ) : Nonempty (stdSimplex ℝ (Fin (n + 1))) :=
-  inferInstance
-
 instance stdSimplexContractibleSpace (n : ℕ) :
-    ContractibleSpace (stdSimplex ℝ (Fin (n + 1))) :=
-  (convex_stdSimplex ℝ (Fin (n + 1))).contractibleSpace
-    (Set.nonempty_coe_sort.1 (stdSimplexNonempty n))
+    ContractibleSpace (StdSimplex ℝ (Fin (n + 1))) :=
+  AlgebraicTopology.Singular.standardTopologicalSimplex_contractibleSpace n
 
 instance stdSimplexLocallyPathConnectedSpace (n : ℕ) :
-    LocallyPathConnectedSpace (stdSimplex ℝ (Fin (n + 1))) :=
-  Convex.locallyPathConnectedSpace (convex_stdSimplex ℝ (Fin (n + 1)))
+    LocallyPathConnectedSpace (StdSimplex ℝ (Fin (n + 1))) := by
+  let f : StdSimplex ℝ (Fin (n + 1)) → Fin (n + 1) → ℝ := fun t ↦ t.weights
+  have hc : Convex ℝ (Set.range f) := by
+    rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ a b ha hb hab
+    refine ⟨{
+      weights := a • x.weights + b • y.weights
+      nonneg := add_nonneg (smul_nonneg ha x.nonneg) (smul_nonneg hb y.nonneg)
+      total := ?_ }, rfl⟩
+    rw [Finsupp.sum_fintype _ _ (by simp)]
+    simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul,
+      Finset.sum_add_distrib, ← Finset.mul_sum, StdSimplex.total_of_fintype,
+      mul_one, hab]
+  have : LocallyPathConnectedSpace (Set.range f) := hc.locallyPathConnectedSpace
+  exact (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (n + 1))).toHomeomorph.symm
+    |>.locallyPathConnectedSpace
 
 /-! ### The increment along a singular simplex -/
 
@@ -58,16 +68,16 @@ variable {Y : TopCat.{0}} (g : C(Y, ℂ))
 
 /-- A singular simplex of `Y`, as an honest continuous map from the standard simplex. -/
 abbrev simplexMap {n : ℕ} (σ : (TopCat.toSSet.obj Y) _⦋n⦌) :
-    C(stdSimplex ℝ (Fin (n + 1)), Y) :=
+    C(StdSimplex ℝ (Fin (n + 1)), Y) :=
   Y.toSSetObjEquiv _ σ
 
 /-- `g`, read along a singular simplex. -/
 abbrev simplexPullback {n : ℕ} (σ : (TopCat.toSSet.obj Y) _⦋n⦌) :
-    C(stdSimplex ℝ (Fin (n + 1)), ℂ) :=
+    C(StdSimplex ℝ (Fin (n + 1)), ℂ) :=
   g.comp (simplexMap σ)
 
 theorem simplexPullback_ne_zero (hg : ∀ y, g y ≠ 0) {n : ℕ}
-    (σ : (TopCat.toSSet.obj Y) _⦋n⦌) (t : stdSimplex ℝ (Fin (n + 1))) :
+    (σ : (TopCat.toSSet.obj Y) _⦋n⦌) (t : StdSimplex ℝ (Fin (n + 1))) :
     simplexPullback g σ t ≠ 0 :=
   hg _
 
@@ -76,7 +86,7 @@ composed with the affine face map of the standard simplices. -/
 theorem simplexPullback_δ {n : ℕ} (τ : (TopCat.toSSet.obj Y) _⦋n + 1⦌) (i : Fin (n + 2)) :
     simplexPullback g ((TopCat.toSSet.obj Y).δ i τ) =
       (simplexPullback g τ).comp
-        ⟨stdSimplex.map i.succAbove, stdSimplex.continuous_map _⟩ := by
+        ⟨StdSimplex.map i.succAbove, StdSimplex.continuous_map ℝ _⟩ := by
   ext t
   exact congrArg g (TopCat.toSSetObjEquiv_δ_apply τ i t)
 
@@ -84,24 +94,24 @@ theorem simplexPullback_δ {n : ℕ} (τ : (TopCat.toSSet.obj Y) _⦋n + 1⦌) (
 `1`-st vertex of the standard `1`-simplex. -/
 def simplexIncrement (hg : ∀ y, g y ≠ 0) (σ : (TopCat.toSSet.obj Y) _⦋1⦌) : ℂ :=
   logIncrement (simplexPullback g σ) (simplexPullback_ne_zero g hg σ)
-    (stdSimplex.vertex 0) (stdSimplex.vertex 1)
+    (StdSimplex.single 0) (StdSimplex.single 1)
 
 /-- The increment along a face of a `2`-simplex is the increment of the pullback along the
 `2`-simplex, between the two corresponding vertices of the standard `2`-simplex. -/
 theorem simplexIncrement_δ (hg : ∀ y, g y ≠ 0) (τ : (TopCat.toSSet.obj Y) _⦋2⦌) (i : Fin 3) :
     simplexIncrement g hg ((TopCat.toSSet.obj Y).δ i τ) =
       logIncrement (simplexPullback g τ) (simplexPullback_ne_zero g hg τ)
-        (stdSimplex.vertex (i.succAbove 0)) (stdSimplex.vertex (i.succAbove 1)) := by
-  have hφ : ∀ t : stdSimplex ℝ (Fin 2),
+        (StdSimplex.single (i.succAbove 0)) (StdSimplex.single (i.succAbove 1)) := by
+  have hφ : ∀ t : StdSimplex ℝ (Fin 2),
       ((simplexPullback g τ).comp
-        (⟨stdSimplex.map i.succAbove, stdSimplex.continuous_map _⟩ :
-          C(stdSimplex ℝ (Fin 2), stdSimplex ℝ (Fin 3)))) t ≠ 0 :=
+        (⟨StdSimplex.map i.succAbove, StdSimplex.continuous_map ℝ _⟩ :
+          C(StdSimplex ℝ (Fin 2), StdSimplex ℝ (Fin 3)))) t ≠ 0 :=
     fun t => simplexPullback_ne_zero g hg τ _
   rw [simplexIncrement,
     logIncrement_congr _ hφ (simplexPullback_δ g τ i),
     logIncrement_comp (simplexPullback g τ) (simplexPullback_ne_zero g hg τ) _ hφ,
-    ← stdSimplex.map_vertex (S := ℝ) i.succAbove 0,
-    ← stdSimplex.map_vertex (S := ℝ) i.succAbove 1]
+    ← StdSimplex.map_single (R := ℝ) (0 : Fin 2) i.succAbove,
+    ← StdSimplex.map_single (R := ℝ) (1 : Fin 2) i.succAbove]
   rfl
 
 /-- **The cocycle identity.**  The alternating sum of the increments along the faces of a
@@ -111,9 +121,9 @@ theorem simplexIncrement_boundary (hg : ∀ y, g y ≠ 0) (τ : (TopCat.toSSet.o
     ∑ i : Fin 3, (-1 : ℂ) ^ (i : ℕ) *
       simplexIncrement g hg ((TopCat.toSSet.obj Y).δ i τ) = 0 := by
   obtain ⟨L, hL⟩ := exists_expLift (simplexPullback g τ) (simplexPullback_ne_zero g hg τ)
-    (stdSimplex.vertex 0)
+    (StdSimplex.single 0)
   have h : ∀ i : Fin 3, simplexIncrement g hg ((TopCat.toSSet.obj Y).δ i τ) =
-      L (stdSimplex.vertex (i.succAbove 1)) - L (stdSimplex.vertex (i.succAbove 0)) := by
+      L (StdSimplex.single (i.succAbove 1)) - L (StdSimplex.single (i.succAbove 0)) := by
     intro i
     rw [simplexIncrement_δ g hg τ i, logIncrement_eq _ _ L hL]
   have e00 : (0 : Fin 3).succAbove 0 = 1 := by decide
@@ -267,15 +277,15 @@ def vertexCochain (f : C(Y, ℂ)) : (singularChains Y).X 0 ⟶ ModuleCat.of ℚ 
 
 theorem simplexMap_δ_default (σ : (TopCat.toSSet.obj Y) _⦋1⦌) (i : Fin 2) :
     simplexMap ((TopCat.toSSet.obj Y).δ i σ) default =
-      simplexMap σ (stdSimplex.vertex (i.succAbove 0)) := by
-  have h := TopCat.toSSetObjEquiv_δ_apply σ i (default : stdSimplex ℝ (Fin 1))
-  rw [h, show (default : stdSimplex ℝ (Fin 1)) = stdSimplex.vertex 0 from Subsingleton.elim _ _,
-    stdSimplex.map_vertex]
+      simplexMap σ (StdSimplex.single (i.succAbove 0)) := by
+  have h := TopCat.toSSetObjEquiv_δ_apply σ i (default : StdSimplex ℝ (Fin 1))
+  rw [h, show (default : StdSimplex ℝ (Fin 1)) = StdSimplex.single 0 from Subsingleton.elim _ _,
+    StdSimplex.map_single]
 
 theorem simplexIncrement_of_exp (f : C(Y, ℂ)) (hg : ∀ y, g y ≠ 0)
     (hfg : ∀ y, Complex.exp (f y) = g y) (σ : (TopCat.toSSet.obj Y) _⦋1⦌) :
     simplexIncrement g hg σ =
-      f (simplexMap σ (stdSimplex.vertex 1)) - f (simplexMap σ (stdSimplex.vertex 0)) :=
+      f (simplexMap σ (StdSimplex.single 1)) - f (simplexMap σ (StdSimplex.single 0)) :=
   logIncrement_of_exp (f.comp (simplexMap σ)) (simplexPullback g σ)
     (simplexPullback_ne_zero g hg σ) (fun _ => hfg _) _ _
 
@@ -291,13 +301,13 @@ theorem windingCochain_eq_d_comp_vertexCochain (f : C(Y, ℂ)) (hg : ∀ y, g y 
       ((-1 : ℤ) ^ (i : ℕ) • (TopCat.toSSet.obj Y).ιChainComplex
           ((TopCat.toSSet.obj Y).δ i σ)) ≫ vertexCochain f =
         scalarHom (((-1 : ℂ) ^ (i : ℕ) *
-          f (simplexMap σ (stdSimplex.vertex (i.succAbove 0)))) / twoPiI) := by
+          f (simplexMap σ (StdSimplex.single (i.succAbove 0)))) / twoPiI) := by
     intro i
     rw [Preadditive.zsmul_comp, ιChainComplex_comp_vertexCochain, simplexMap_δ_default]
     rw [show (((-1 : ℂ) ^ (i : ℕ) *
-        f (simplexMap σ (stdSimplex.vertex (i.succAbove 0)))) / twoPiI) =
+        f (simplexMap σ (StdSimplex.single (i.succAbove 0)))) / twoPiI) =
       (((-1 : ℤ) ^ (i : ℕ) : ℤ) : ℂ) *
-        (f (simplexMap σ (stdSimplex.vertex (i.succAbove 0))) / twoPiI) by push_cast; ring]
+        (f (simplexMap σ (StdSimplex.single (i.succAbove 0))) / twoPiI) by push_cast; ring]
     exact (scalarHom_zsmul _ _).symm
   simp_rw [hterm, ← scalarHomDiv_apply]
   rw [← map_sum scalarHomDiv, scalarHomDiv_apply, simplexIncrement_of_exp g f hg hfg σ]

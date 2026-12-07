@@ -76,7 +76,9 @@ def homotopyOfPrecompQuasiIso (a : A ⟶ K) [QuasiIso a] (f g : K ⟶ J)
     (h : a ≫ f = a ≫ g) : Homotopy f g := by
   apply HomotopyCategory.homotopyOfEq
   apply (IsKInjective.Qh_map_bijective ((HomotopyCategory.quotient C (.up ℤ)).obj K) J).injective
-  change DerivedCategory.Q.map f = DerivedCategory.Q.map g
+  refine (cancel_mono ((DerivedCategory.quotientCompQhIso C).hom.app J)).mp ?_
+  rw [DerivedCategory.quotientCompQhIso_hom_naturality,
+    DerivedCategory.quotientCompQhIso_hom_naturality, cancel_epi]
   apply (cancel_epi (DerivedCategory.Q.map a)).mp
   rw [← Functor.map_comp, ← Functor.map_comp, h]
 end CochainComplex

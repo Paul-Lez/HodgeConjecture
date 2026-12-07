@@ -46,7 +46,6 @@ theorem relativeDualShiftIsoCochainCone_hom_connecting :
   unfold relativeCochainConeTriangleIso
   rw [Pretriangulated.isoTriangleOfIso₁₂_hom_hom₁]
   simp
-  rfl
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.defeqAttrib.useBackward true in

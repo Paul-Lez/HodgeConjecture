@@ -7,6 +7,7 @@ module
 public import Other.AlgebraicGeometry.DiscreteValuationLocalRing
 public import Other.AlgebraicGeometry.DivisorOfRationalSection
 public import Other.AlgebraicGeometry.ComplexPoint.Basic
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
 /-!
 # The algebraic local form of a Cartier local equation

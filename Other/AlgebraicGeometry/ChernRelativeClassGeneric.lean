@@ -99,7 +99,7 @@ theorem supportedInjectiveToAmbient_relativeChernSupportedClassOnClosed
   have hc := congrArg (hypercohomologyAddEquivConstantCohomology ℚ X 2).symm
     (E.forgetSupport_relativeChernClass _ ℓ hℓ cmp)
   dsimp only [coneForgetSupport, AddMonoidHom.comp_apply,
-    AddEquiv.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe] at hc
+    AddEquiv.coe_toAddMonoidHom] at hc
   simpa only [Nat.cast_ofNat, AddEquiv.symm_apply_apply, AddEquiv.toEquiv_eq_coe,
     AddEquiv.coe_toEquiv] using hc
 

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Other.AlgebraicGeometry.Cycle.Component.SupportSectionRestrictionIso
 public import Other.AlgebraicGeometry.Cycle.FundamentalClass
 public import Other.AlgebraicGeometry.ClosedSupportCoheightDimension
 public import Other.AlgebraicTopology.Sheaf.CohomologySectionRestriction

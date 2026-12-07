@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Other.AlgebraicGeometry.ChernWindingCochain
+public import HodgeConjecture.Mathlib.Geometry.Convex.StdSimplex
 public import HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.Euclidean
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import HodgeConjecture.Lemmas.LinearAlgebra.ComplexOrientation
@@ -36,7 +37,7 @@ logarithms, and their alternating sum is `2πi`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Simplicial AlgebraicTopology.Singular
+open CategoryTheory Limits Simplicial AlgebraicTopology.Singular Convexity
 
 namespace ChernWinding
 
@@ -97,32 +98,32 @@ theorem complexCoordinate_ne_zero (v : (puncturedPair ℝ 2).snd) :
   complexCoordinateFun_ne_zero v.2
 
 /-- The coordinates of the image of a point of the standard `1`-simplex under a face map. -/
-theorem map_succAbove_apply (i : Fin 3) (t : stdSimplex ℝ (Fin 2)) (k : Fin 3) :
-    (stdSimplex.map i.succAbove t : Fin 3 → ℝ) k =
-      ∑ j ∈ Finset.univ.filter (fun j : Fin 2 => i.succAbove j = k), (t : Fin 2 → ℝ) j := by
-  simpa using FunOnFinite.linearMap_apply_apply ℝ ℝ i.succAbove (t : Fin 2 → ℝ) k
+theorem map_succAbove_apply (i : Fin 3) (t : StdSimplex ℝ (Fin 2)) (k : Fin 3) :
+    (StdSimplex.map i.succAbove t).weights k =
+      ∑ j ∈ Finset.univ.filter (fun j : Fin 2 => i.succAbove j = k), t.weights j :=
+  StdSimplex.weights_map_apply i.succAbove t k
 
 /-- The complex coordinate of a point of the `i`-th face of the standard triangle. -/
-theorem complexCoordinate_faceMap (i : Fin 3) (t : stdSimplex ℝ (Fin 2)) :
+theorem complexCoordinate_faceMap (i : Fin 3) (t : StdSimplex ℝ (Fin 2)) :
     complexCoordinate (standardFaceMap 1 i t) =
-      complexCoordinateFun (standardAffineSimplex 2 (stdSimplex.map i.succAbove t)) := rfl
+      complexCoordinateFun (standardAffineSimplex 2 (StdSimplex.map i.succAbove t)) := rfl
 
-theorem map_succAbove_val (i : Fin 3) (t : stdSimplex ℝ (Fin 2)) (k : Fin 3) :
-    (stdSimplex.map i.succAbove t : Fin 3 → ℝ) k =
-      (if i.succAbove 0 = k then (t : Fin 2 → ℝ) 0 else 0) +
-      (if i.succAbove 1 = k then (t : Fin 2 → ℝ) 1 else 0) := by
+theorem map_succAbove_val (i : Fin 3) (t : StdSimplex ℝ (Fin 2)) (k : Fin 3) :
+    (StdSimplex.map i.succAbove t).weights k =
+      (if i.succAbove 0 = k then t.weights 0 else 0) +
+      (if i.succAbove 1 = k then t.weights 1 else 0) := by
   rw [map_succAbove_apply, Finset.sum_filter, Fin.sum_univ_two]
 
-theorem affineSimplex_two (s : stdSimplex ℝ (Fin 3)) :
+theorem affineSimplex_two (s : StdSimplex ℝ (Fin 3)) :
     complexCoordinateFun (standardAffineSimplex 2 s) =
-      (((s : Fin 3 → ℝ) 0 - (s : Fin 3 → ℝ) 2 : ℝ) : ℂ) +
-        (((s : Fin 3 → ℝ) 1 - (s : Fin 3 → ℝ) 2 : ℝ) : ℂ) * Complex.I := rfl
+      ((s.weights 0 - s.weights 2 : ℝ) : ℂ) +
+        ((s.weights 1 - s.weights 2 : ℝ) : ℂ) * Complex.I := rfl
 
 /-- The `0`-th face: the segment from `I` to `-1 - I`. -/
-theorem complexCoordinate_face_zero (t : stdSimplex ℝ (Fin 2)) :
+theorem complexCoordinate_face_zero (t : StdSimplex ℝ (Fin 2)) :
     complexCoordinate (standardFaceMap 1 0 t) =
-      ((-(t : Fin 2 → ℝ) 1 : ℝ) : ℂ) +
-        ((((t : Fin 2 → ℝ) 0 - (t : Fin 2 → ℝ) 1 : ℝ)) : ℂ) * Complex.I := by
+      ((-t.weights 1 : ℝ) : ℂ) +
+        (((t.weights 0 - t.weights 1 : ℝ)) : ℂ) * Complex.I := by
   have h0 : (0 : Fin 3).succAbove 0 = 1 := by decide
   have h1 : (0 : Fin 3).succAbove 1 = 2 := by decide
   rw [complexCoordinate_faceMap, affineSimplex_two]
@@ -131,10 +132,10 @@ theorem complexCoordinate_face_zero (t : stdSimplex ℝ (Fin 2)) :
   ring
 
 /-- The `1`-st face: the segment from `1` to `-1 - I`. -/
-theorem complexCoordinate_face_one (t : stdSimplex ℝ (Fin 2)) :
+theorem complexCoordinate_face_one (t : StdSimplex ℝ (Fin 2)) :
     complexCoordinate (standardFaceMap 1 1 t) =
-      ((((t : Fin 2 → ℝ) 0 - (t : Fin 2 → ℝ) 1 : ℝ)) : ℂ) +
-        ((-(t : Fin 2 → ℝ) 1 : ℝ) : ℂ) * Complex.I := by
+      (((t.weights 0 - t.weights 1 : ℝ)) : ℂ) +
+        ((-t.weights 1 : ℝ) : ℂ) * Complex.I := by
   have h0 : (1 : Fin 3).succAbove 0 = 0 := by decide
   have h1 : (1 : Fin 3).succAbove 1 = 2 := by decide
   rw [complexCoordinate_faceMap, affineSimplex_two]
@@ -143,9 +144,9 @@ theorem complexCoordinate_face_one (t : stdSimplex ℝ (Fin 2)) :
   ring
 
 /-- The `2`-nd face: the segment from `1` to `I`. -/
-theorem complexCoordinate_face_two (t : stdSimplex ℝ (Fin 2)) :
+theorem complexCoordinate_face_two (t : StdSimplex ℝ (Fin 2)) :
     complexCoordinate (standardFaceMap 1 2 t) =
-      (((t : Fin 2 → ℝ) 0 : ℝ) : ℂ) + (((t : Fin 2 → ℝ) 1 : ℝ) : ℂ) * Complex.I := by
+      ((t.weights 0 : ℝ) : ℂ) + ((t.weights 1 : ℝ) : ℂ) * Complex.I := by
   have h0 : (2 : Fin 3).succAbove 0 = 0 := by decide
   have h1 : (2 : Fin 3).succAbove 1 = 1 := by decide
   rw [complexCoordinate_faceMap, affineSimplex_two]
@@ -203,41 +204,37 @@ theorem simplexPullback_standardFaceSimplex (i : Fin 3) :
 /-- The increment of `log z` along a face of the standard triangle, computed by a rotated
 principal branch. -/
 theorem simplexIncrement_standardFace (i : Fin 3) (c : ℂ) (hc : c ≠ 0)
-    (hslit : ∀ t : stdSimplex ℝ (Fin 2),
+    (hslit : ∀ t : StdSimplex ℝ (Fin 2),
       c * complexCoordinate (standardFaceMap 1 i t) ∈ Complex.slitPlane) :
     simplexIncrement complexCoordinate complexCoordinate_ne_zero (standardFaceSimplex 1 i) =
-      Complex.log (c * complexCoordinate (standardFaceMap 1 i (stdSimplex.vertex 1))) -
-        Complex.log (c * complexCoordinate (standardFaceMap 1 i (stdSimplex.vertex 0))) := by
+      Complex.log (c * complexCoordinate (standardFaceMap 1 i (StdSimplex.single 1))) -
+        Complex.log (c * complexCoordinate (standardFaceMap 1 i (StdSimplex.single 0))) := by
   rw [simplexIncrement, logIncrement_congr _
     (fun t => complexCoordinate_ne_zero (standardFaceMap 1 i t))
     (simplexPullback_standardFaceSimplex i)]
   exact logIncrement_of_slitPlane _ _ c hc hslit _ _
 
-@[simp] theorem vertex_zero_zero :
-    ((stdSimplex.vertex (0 : Fin 2) : stdSimplex ℝ (Fin 2)) : Fin 2 → ℝ) 0 = 1 := by
-  simp [stdSimplex.vertex_coe]
+@[simp] theorem vertex_zero_zero : (StdSimplex.single (R := ℝ) (0 : Fin 2)).weights 0 = 1 := by
+  simp
 
-@[simp] theorem vertex_zero_one :
-    ((stdSimplex.vertex (0 : Fin 2) : stdSimplex ℝ (Fin 2)) : Fin 2 → ℝ) 1 = 0 := by
-  simp [stdSimplex.vertex_coe]
+@[simp] theorem vertex_zero_one : (StdSimplex.single (R := ℝ) (0 : Fin 2)).weights 1 = 0 := by
+  simp
 
-@[simp] theorem vertex_one_zero :
-    ((stdSimplex.vertex (1 : Fin 2) : stdSimplex ℝ (Fin 2)) : Fin 2 → ℝ) 0 = 0 := by
-  simp [stdSimplex.vertex_coe]
+@[simp] theorem vertex_one_zero : (StdSimplex.single (R := ℝ) (1 : Fin 2)).weights 0 = 0 := by
+  simp
 
-@[simp] theorem vertex_one_one :
-    ((stdSimplex.vertex (1 : Fin 2) : stdSimplex ℝ (Fin 2)) : Fin 2 → ℝ) 1 = 1 := by
-  simp [stdSimplex.vertex_coe]
+@[simp] theorem vertex_one_one : (StdSimplex.single (R := ℝ) (1 : Fin 2)).weights 1 = 1 := by
+  simp
 
 theorem simplexIncrement_face_two_eq :
     simplexIncrement complexCoordinate complexCoordinate_ne_zero (standardFaceSimplex 1 2) =
       Complex.log Complex.I := by
-  have hslit : ∀ t : stdSimplex ℝ (Fin 2),
+  have hslit : ∀ t : StdSimplex ℝ (Fin 2),
       (1 : ℂ) * complexCoordinate (standardFaceMap 1 2 t) ∈ Complex.slitPlane := by
     intro t
     rw [one_mul, complexCoordinate_face_two, Complex.mem_slitPlane_iff]
-    have h01 := stdSimplex.add_eq_one t
-    rcases eq_or_lt_of_le (stdSimplex.zero_le t 0) with h | h
+    have h01 := StdSimplex.total_fin_two t
+    rcases eq_or_lt_of_le (StdSimplex.weights_nonneg (w := t) 0) with h | h
     · right
       simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re,
         Complex.I_im, Complex.I_re, Complex.ofReal_im]
@@ -256,12 +253,12 @@ theorem simplexIncrement_face_two_eq :
 theorem simplexIncrement_face_one_eq :
     simplexIncrement complexCoordinate complexCoordinate_ne_zero (standardFaceSimplex 1 1) =
       Complex.log (-1 - Complex.I) := by
-  have hslit : ∀ t : stdSimplex ℝ (Fin 2),
+  have hslit : ∀ t : StdSimplex ℝ (Fin 2),
       (1 : ℂ) * complexCoordinate (standardFaceMap 1 1 t) ∈ Complex.slitPlane := by
     intro t
     rw [one_mul, complexCoordinate_face_one, Complex.mem_slitPlane_iff]
-    have h01 := stdSimplex.add_eq_one t
-    rcases eq_or_lt_of_le (stdSimplex.zero_le t 1) with h | h
+    have h01 := StdSimplex.total_fin_two t
+    rcases eq_or_lt_of_le (StdSimplex.weights_nonneg (w := t) 1) with h | h
     · left
       simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re, Complex.I_im,
         Complex.ofReal_im]
@@ -281,12 +278,12 @@ theorem simplexIncrement_face_one_eq :
 theorem simplexIncrement_face_zero_eq :
     simplexIncrement complexCoordinate complexCoordinate_ne_zero (standardFaceSimplex 1 0) =
       Complex.log (-1 + Complex.I) := by
-  have hslit : ∀ t : stdSimplex ℝ (Fin 2),
+  have hslit : ∀ t : StdSimplex ℝ (Fin 2),
       (-Complex.I) * complexCoordinate (standardFaceMap 1 0 t) ∈ Complex.slitPlane := by
     intro t
     rw [complexCoordinate_face_zero, Complex.mem_slitPlane_iff]
-    have h01 := stdSimplex.add_eq_one t
-    rcases eq_or_lt_of_le (stdSimplex.zero_le t 1) with h | h
+    have h01 := StdSimplex.total_fin_two t
+    rcases eq_or_lt_of_le (StdSimplex.weights_nonneg (w := t) 1) with h | h
     · left
       simp only [Complex.mul_re, Complex.neg_re, Complex.neg_im, Complex.I_re, Complex.I_im,
         Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im, Complex.mul_im]

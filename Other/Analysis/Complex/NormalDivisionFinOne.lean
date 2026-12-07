@@ -4,6 +4,7 @@ Released under the Apache 2.0 License as described in the file LICENSE.
 -/
 module
 
+public import Mathlib.Analysis.Analytic.Constructions
 public import Other.Analysis.Complex.NormalDivision
 
 @[expose] public section

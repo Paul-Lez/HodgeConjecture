@@ -218,7 +218,7 @@ lemma restrictedRationalChernClass_eq
   unfold restrictedRationalChernClass
   rw [hc, h', integralToRationalCohomology_analyticSheafHypercohomologyAddEquiv]
   dsimp only [restrictToComplement, AddMonoidHom.comp_apply,
-    AddEquiv.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe]
+    AddEquiv.coe_toAddMonoidHom]
   rw [AddEquiv.symm_apply_apply]
   show SmallShiftedHom.comp (SmallShiftedHom.comp
         ((analyticSheafCohomologyEquivExt X (𝓒(↧(ComplexPoint X); ℤ)) 2).symm
@@ -257,7 +257,7 @@ theorem hasRestrictedChernFactorization : HasRestrictedChernFactorization X d Ω
       (SmallShiftedHom.comp (SmallShiftedHom.mk₀ (analyticQuasiIsomorphisms X) 0 rfl
         (analyticSheafComplexIntIsoSingle X ((openRestrictionFunctor Ω).obj
           (holomorphicUnitSheaf X d))).hom) ζ (add_zero 1))
-      (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by lia)).comp
+      (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by norm_num)).comp
     (analyticSheafCohomologyAddEquivExt X ((openRestrictionFunctor Ω).obj
       (holomorphicUnitSheaf X d)) 1).symm.toAddMonoidHom, ?_⟩
   intro e
@@ -289,7 +289,7 @@ theorem hasRestrictedChernFactorization : HasRestrictedChernFactorization X d Ω
     ((analyticSheafCohomologyAddEquivExt X
       ((openRestrictionFunctor Ω).obj (holomorphicUnitSheaf X d)) 1).symm
       (e.comp (Abelian.Ext.mk₀ (restrictionUnit Ω (holomorphicUnitSheaf X d))) (add_zero 1)))
-    ζ (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by lia)
+    ζ (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by norm_num)
   rw [hy] at h2
   have h3 : SmallShiftedHom.comp (SmallShiftedHom.chgUniv.{1, 0}
       (e.comp (holomorphicExponentialSequence_shortExact X d).extClass rfl))
@@ -298,7 +298,7 @@ theorem hasRestrictedChernFactorization : HasRestrictedChernFactorization X d Ω
           chernRestrictionTargetMap X Ω)) (zero_add 2) =
       SmallShiftedHom.comp (SmallShiftedHom.chgUniv.{1, 0}
         (e.comp (Abelian.Ext.mk₀ (restrictionUnit Ω (holomorphicUnitSheaf X d))) (add_zero 1)))
-        ζ (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by lia) := by
+        ζ (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by norm_num) := by
     dsimp only [Abelian.Ext.comp, Abelian.Ext.mk₀]
     rw [SmallShiftedHom.chgUniv_comp, SmallShiftedHom.chgUniv_comp,
       SmallShiftedHom.chgUniv_mk₀]
@@ -307,21 +307,21 @@ theorem hasRestrictedChernFactorization : HasRestrictedChernFactorization X d Ω
       (SmallShiftedHom.mk₀ (analyticQuasiIsomorphisms X) 0 rfl
         ((analyticSheafComplexIntIsoSingle X (𝓒(↧(ComplexPoint X); ℤ))).inv ≫
           chernRestrictionTargetMap X Ω))
-      (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by lia) (zero_add ((1 : ℕ) : ℤ))
-      (show (0 : ℤ) + ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by lia)
+      (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by norm_num) (zero_add ((1 : ℕ) : ℤ))
+      (show (0 : ℤ) + ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by norm_num)
     have e3 := congrArg (fun t : Localization.SmallShiftedHom.{1} (analyticQuasiIsomorphisms X)
         ((CochainComplex.singleFunctor (AnalyticAdditiveSheaf X) 0).obj
           (holomorphicUnitSheaf X d))
         (derivedPushforwardComplementConstantRationalComplexInt X
           ((Ω : Set (ComplexPoint X))ᶜ)) ((1 : ℕ) : ℤ) =>
       SmallShiftedHom.comp (SmallShiftedHom.chgUniv.{1, 0} e) t
-        (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by lia)) hζ
+        (show ((1 : ℕ) : ℤ) + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by norm_num)) hζ
     have e2 := SmallShiftedHom.comp_assoc (analyticQuasiIsomorphisms X) (SmallShiftedHom.chgUniv.{1, 0} e)
       (SmallShiftedHom.mk₀ (analyticQuasiIsomorphisms X) 0 rfl
         ((CochainComplex.singleFunctor (AnalyticAdditiveSheaf X) 0).map
           (restrictionUnit Ω (holomorphicUnitSheaf X d)))) ζ
       (zero_add ((1 : ℕ) : ℤ)) (add_zero ((1 : ℕ) : ℤ))
-      (show ((1 : ℕ) : ℤ) + 0 + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by lia)
+      (show ((1 : ℕ) : ℤ) + 0 + ((1 : ℕ) : ℤ) = ((2 : ℕ) : ℤ) by norm_num)
     exact e1.trans (e3.trans e2.symm)
   apply (SmallShiftedHom.precompEquiv
     (analyticSheafComplexIntIsoSingle X (𝓒(↧(ComplexPoint X); ℤ))).inv

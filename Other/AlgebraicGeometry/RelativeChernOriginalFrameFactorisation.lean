@@ -218,7 +218,7 @@ lemma restrictedFrameFactorisation_eq_overlapUnitHom
             (homOfLE (show V ≤ (⊤ : Opens (TopCat.of (ComplexPoint X))) from le_top)).op))
             ((openRestrictionTopEval Ω).inv.app E.middle ℓΩ)) := by
         convert (congrArg (fun z => (ConcreteCategory.hom em.hom) z) hc') using 1 <;>
-          simp only [one_smul, AddCommGrpCat.Hom.hom] <;> rfl
+          simp only [one_smul] <;> rfl
       _ = _ := by
         have hn := TopCat.Sheaf.supportedOutsideIntersectionIso_naturality
           (TopCat.of (ComplexPoint X)) Ω
@@ -246,7 +246,6 @@ lemma restrictedFrameFactorisation_eq_overlapUnitHom
           (E.middle.obj.map _ ≫ E.middle.obj.map _)) ℓΩ at hn'
         rw [← E.middle.obj.map_comp] at hn'
         convert hn' using 1
-        congr 1
   rw [hliftV]
   dsimp [em, j, restrictedOverlapSection, restrictToOpen,
     Topology.IsOpenEmbedding.sheafPullback, Functor.sheafPushforwardContinuous,

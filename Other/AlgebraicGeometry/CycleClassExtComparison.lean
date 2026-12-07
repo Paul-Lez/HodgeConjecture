@@ -18,6 +18,7 @@ module
 public import HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.FundamentalClass
 public import HodgeConjecture.Lemmas.AlgebraicTopology.Support.CohomologyInjectiveModel
 public import Other.AlgebraicGeometry.SupportedExtForgetComparison
+public import Other.AlgebraicGeometry.Cycle.Component.InjectiveModelClass
 
 @[expose] public noncomputable section
 
@@ -42,13 +43,12 @@ theorem cycleComponentSheafClass_eq_injectiveModel :
           (TopCat.Sheaf.supportRestrictionSectionsComplexShortComplex
             (TopCat.of (ComplexPoint X)) (cycleComponentAnalyticClosedSupport X x).compl ⊤
             (ambientRationalInjectiveComplex X)).f ((2 * p : ℕ) : ℤ)
-          (cycleComponentSupportedInjectiveClass X x hx)) := by
+          (cycleComponentInjectiveModelClass X x hx)) := by
   apply (rationalCohomologyAddEquivAmbientInjectiveHomology X (2 * p)).injective
-  rw [AddEquiv.apply_symm_apply]
-  rw [cycleComponentSheafClass,
+  rw [AddEquiv.apply_symm_apply, cycleComponentSheafClass_eq_forgetSupport,
     rationalSupportAddEquivSupportedInjectiveHomology_forgetSupport]
-  dsimp only [cycleComponentSheafSupportedClass]
-  rw [AddEquiv.apply_symm_apply]
+  exact congrArg _
+    (rationalSupportAddEquivSupportedInjectiveHomology_cycleComponentSupportedInjectiveClass X x hx)
 
 end AlgebraicGeometry.ComplexPoint
 

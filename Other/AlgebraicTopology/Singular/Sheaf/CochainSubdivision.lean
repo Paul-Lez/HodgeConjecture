@@ -142,9 +142,9 @@ lemma coverMemberToSmallScalarSingularChains_comp_inclusion (j : κ) :
       SSet.chainComplexMap
         (TopCat.toSSet.map (topologicalSubsetInclusion Y (U j)))
         (ModuleCat.of R R) := by
-  change ((SSet.chainComplexFunctor (ModuleCat R)).obj
+  change ((SSet.chainComplexFunctor.{0} (ModuleCat.{0} R)).obj
       (ModuleCat.of R R)).map (coverMemberToSmallSingularSet Y U j) ≫
-    ((SSet.chainComplexFunctor (ModuleCat R)).obj
+    ((SSet.chainComplexFunctor.{0} (ModuleCat.{0} R)).obj
       (ModuleCat.of R R)).map (coverSmallSingularSubcomplex Y U).ι = _
   rw [← Functor.map_comp, coverMemberToSmallSingularSet_comp_inclusion]
 

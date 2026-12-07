@@ -43,19 +43,15 @@ private lemma piCoordCLE_one_re (z : Fin 1 → ℂ) :
     (Complex.piCoordCLE 1 z) 0 = (z 0).re := by
   simp only [Nat.reduceMul, Complex.piCoordCLE, Complex.piBasisOneI, Module.Basis.smulTower', Complex.basisOneI,
     Fin.isValue, Complex.real_smul, Module.Basis.equivFunL_apply, Module.Basis.repr_reindex,
-    Equiv.coe_prodComm, Finsupp.mapDomain_equiv_apply]
-  rw [show finProdFinEquiv.symm 0 = Prod.swap (finProdFinEquiv.symm 0) by decide]
-  rw [Finsupp.mapDomain_apply Prod.swap_injective]
-  simp [show (finProdFinEquiv (m := 2) (n := 1)).symm 0 = (0, 0) by decide]
+    Finsupp.equivMapDomain_apply]
+  simp [show (finProdFinEquiv (m := 1) (n := 2)).symm 0 = (0, 0) by decide]
 
 private lemma piCoordCLE_one_im (z : Fin 1 → ℂ) :
     (Complex.piCoordCLE 1 z) 1 = (z 0).im := by
   simp only [Nat.reduceMul, Complex.piCoordCLE, Complex.piBasisOneI, Module.Basis.smulTower', Complex.basisOneI,
     Fin.isValue, Complex.real_smul, Module.Basis.equivFunL_apply, Module.Basis.repr_reindex,
-    Equiv.coe_prodComm, Finsupp.mapDomain_equiv_apply]
-  rw [show finProdFinEquiv.symm 1 = Prod.swap (finProdFinEquiv.symm 1) by decide]
-  rw [Finsupp.mapDomain_apply Prod.swap_injective]
-  simp [show (finProdFinEquiv (m := 2) (n := 1)).symm 1 = (1, 0) by decide]
+    Finsupp.equivMapDomain_apply]
+  simp [show (finProdFinEquiv (m := 1) (n := 2)).symm 1 = (0, 1) by decide]
 
 @[expose] public noncomputable section
 

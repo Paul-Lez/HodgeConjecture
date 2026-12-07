@@ -9,6 +9,7 @@ public import Other.AlgebraicGeometry.ChernComponentSectionExtraction
 public import Other.AlgebraicGeometry.ChernComponentNormalizationRestriction
 public import Other.AlgebraicGeometry.ChernRelativeCanonicalLift
 public import Other.AlgebraicGeometry.CartierWindingChartCoefficient
+public import Other.AlgebraicGeometry.Cycle.Component.InjectiveModelClass
 
 @[expose] public noncomputable section
 set_option maxHeartbeats 1000000
@@ -62,7 +63,7 @@ theorem normalizedClass_restrict_eq_divisor_smul_of_original
     (hb : ch.HasTrivialUnitWinding) (hc : ch.NormalizesCoclass hx) :
     (supportRelativeCohomologySheaf (TopCat.of (ComplexPoint X))
       (cycleComponentSupport X x) (2 * 1)).obj.map (homOfLE ch.le).op
-      ((cycleComponentSupportedClassNormalizationIso X x hx).hom (γ x)) =
+      ((cycleComponentInjectiveNormalizationIso X x hx).hom (γ x)) =
       (supportRelativeCohomologySheaf (TopCat.of (ComplexPoint X))
         (cycleComponentSupport X x) (2 * 1)).obj.map (homOfLE ch.le).op
         ((c.divisor x) • cycleComponentSmoothSupportCoclassSection X x hx) := by
