@@ -28,6 +28,7 @@ public import Mathlib.Algebra.Module.MinimalAxioms
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 public import Mathlib.CategoryTheory.Localization.SmallShiftedHom
 public import Mathlib.Topology.Sheaves.Abelian
+public import HodgeConjecture.Mathlib.CategoryTheory.Localization.SmallShiftedHom
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import Mathlib.Data.Int.Cast.Lemmas
 
@@ -289,9 +290,18 @@ analytic space `X(ℂ)`. The symbol `ℍ` follows page 51 of
 [P. Deligne, *The Hodge Conjecture*](https://www.claymath.org/wp-content/uploads/2022/02/MPPc.pdf). -/
 scoped notation:max "ℍ^" n:max "(" X "; " 𝒦 ")" => Hypercohomology X 𝒦 n
 
-local instance : HasExt.{0} (CategoryTheory.Sheaf
-    (Opens.grothendieckTopology (TopCat.of (ComplexPoint X))) AddCommGrpCat.{0}) :=
+/-- Ext-groups of analytic sheaves are computed in universe zero. -/
+instance analyticHasExt :
+    HasExt.{0} (CategoryTheory.Sheaf
+      (Opens.grothendieckTopology (TopCat.of (ComplexPoint X))) AddCommGrpCat.{0}) :=
   inferInstance
+
+/-- Shifted morphisms between sheaves in degree zero are small in universe zero. -/
+instance analyticHasSmallSingleShiftedHom (F G : AnalyticAdditiveSheaf.{0} X) :
+    Localization.HasSmallLocalizedShiftedHom.{0} (analyticQuasiIsomorphisms X) ℤ
+      ((CochainComplex.singleFunctor (AnalyticAdditiveSheaf.{0} X) 0).obj F)
+      ((CochainComplex.singleFunctor (AnalyticAdditiveSheaf.{0} X) 0).obj G) :=
+  analyticHasExt X F G
 
 /-- `H^n(X; K)` is the sheaf cohomology of the analytic space `X(ℂ)` with coefficients in the
 constant sheaf `K`, in degree `n`, as defined in Mathlib.
