@@ -266,7 +266,7 @@ lemma eval₂_monoPoly {e : ℕ} (s : MonoExp N e) (y : Fin m → ℂ) (v : Fin 
 /-- **A homogeneous polynomial is the sum of its monomials.** -/
 lemma eq_sum_monoPoly {e : ℕ} (p : 𝒜 e) :
     (p : MvPolynomial (Fin (N + 1)) (RelBase.{u} m)) =
-      ∑ s : MonoExp N e, C (coeff (monoExpFinsupp s) (p : MvPolynomial _ _)) *
+      ∑ s : MonoExp N e, C ((p : MvPolynomial _ _).coeff (monoExpFinsupp s)) *
         (monoPoly.{u} (m := m) s : MvPolynomial (Fin (N + 1)) (RelBase.{u} m)) := by
   refine MvPolynomial.ext _ _ fun d ↦ ?_
   simp only [monoPoly, coeff_sum, coeff_C_mul, coeff_monomial]
@@ -328,13 +328,14 @@ lemma globalSectionsEquiv_smul (hN : 1 ≤ N) (e : ℕ) (a : RelBase.{u} m)
 `p = globalSectionsEquiv s`. -/
 lemma eq_sum_smul_monoSec (hN : 1 ≤ N) (e : ℕ)
     (s : AlgSec (twistingSheaf N (RelBase.{u} m) e)) :
-    s = ∑ t : MonoExp N e, coeff (monoExpFinsupp t)
-      (globalSectionsEquiv hN e s : MvPolynomial (Fin (N + 1)) (RelBase.{u} m)) • monoSec hN t := by
+    s = ∑ t : MonoExp N e,
+      (globalSectionsEquiv hN e s : MvPolynomial (Fin (N + 1)) (RelBase.{u} m)).coeff
+        (monoExpFinsupp t) • monoSec hN t := by
   apply (globalSectionsEquiv (R := RelBase.{u} m) hN e).injective
   apply Subtype.ext
   have h1 := map_sum (globalSectionsEquiv (R := RelBase.{u} m) hN e)
-    (fun t ↦ coeff (monoExpFinsupp t)
-      (globalSectionsEquiv hN e s : MvPolynomial (Fin (N + 1)) (RelBase.{u} m)) • monoSec hN t)
+    (fun t ↦ (globalSectionsEquiv hN e s : MvPolynomial (Fin (N + 1)) (RelBase.{u} m)).coeff
+      (monoExpFinsupp t) • monoSec hN t)
     Finset.univ
   refine Eq.trans ?_ (congrArg Subtype.val h1).symm
   rw [Submodule.coe_sum]
@@ -381,8 +382,9 @@ lemma surjective_monoTensor (e : ℕ) : Function.Surjective (monoTensor.{u} D hN
   induction x using TensorProduct.induction_on with
   | zero => exact ⟨0, by simp [monoTensor]⟩
   | tmul f s =>
-    refine ⟨fun t ↦ polyToOka.{u} D (coeff (monoExpFinsupp t)
-      (globalSectionsEquiv hN e s : MvPolynomial (Fin (N + 1)) (RelBase.{u} m))) * f, ?_⟩
+    refine ⟨fun t ↦ polyToOka.{u} D
+      ((globalSectionsEquiv hN e s : MvPolynomial (Fin (N + 1)) (RelBase.{u} m)).coeff
+        (monoExpFinsupp t)) * f, ?_⟩
     conv_rhs => rw [eq_sum_smul_monoSec hN e s]
     rw [TensorProduct.tmul_sum, monoTensor]
     refine Finset.sum_congr rfl fun t _ ↦ ?_

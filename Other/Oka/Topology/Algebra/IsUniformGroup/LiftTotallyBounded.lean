@@ -12,6 +12,7 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Topology.Algebra.Group.Pointwise
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Algebra.Group.Pointwise.Set.Finite
+public import Mathlib.Tactic.Abel
 
 /-!
 # Lifting totally bounded sets along open surjections of complete metrizable groups

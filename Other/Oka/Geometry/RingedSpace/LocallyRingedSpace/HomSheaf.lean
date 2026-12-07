@@ -265,18 +265,18 @@ lemma restrictExtendSMul_res {V : Opens Y.toPresheafedSpace} (h : V ≤ U) (a : 
 
 /-- Multiplication on `N_U`, as a ring homomorphism `Γ(Y, U) →+* End(N_U)`. -/
 def restrictExtendSMulHom : Γᵧ(U) →+* End (restrictExtend N U) where
-  toFun := restrictExtendSMul N U
-  map_one' := modHom_ext fun W x ↦ by
+  toFun a := .of (restrictExtendSMul N U a)
+  map_one' := End.ext <| modHom_ext fun W x ↦ by
     change ((1 : Γᵧ(U)) |ₒ (W ⊓ U)) • restrictExtendSec x = restrictExtendSec x
     rw [yres_one, one_smul]
-  map_mul' a b := modHom_ext fun W x ↦ by
+  map_mul' a b := End.ext <| modHom_ext fun W x ↦ by
     change ((a * b) |ₒ (W ⊓ U)) • restrictExtendSec x =
       (a |ₒ (W ⊓ U)) • (b |ₒ (W ⊓ U)) • restrictExtendSec x
     rw [yres_mul, mul_smul]
-  map_zero' := modHom_ext fun W x ↦ by
+  map_zero' := End.ext <| modHom_ext fun W x ↦ by
     change ((0 : Γᵧ(U)) |ₒ (W ⊓ U)) • restrictExtendSec x = 0
     rw [yres_zero, zero_smul]
-  map_add' a b := modHom_ext fun W x ↦ by
+  map_add' a b := End.ext <| modHom_ext fun W x ↦ by
     change ((a + b) |ₒ (W ⊓ U)) • restrictExtendSec x =
       (a |ₒ (W ⊓ U)) • restrictExtendSec x + (b |ₒ (W ⊓ U)) • restrictExtendSec x
     rw [yres_add, add_smul]

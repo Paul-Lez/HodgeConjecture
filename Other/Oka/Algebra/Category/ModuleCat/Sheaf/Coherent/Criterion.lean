@@ -8,6 +8,7 @@ Adapted from https://github.com/chrisflav/oka at commit
 -/
 module
 
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
 public import Other.Oka.Algebra.Category.ModuleCat.Sheaf.Coherent.Basic
 public import Other.Oka.Algebra.Category.ModuleCat.Sheaf.Free

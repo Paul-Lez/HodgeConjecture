@@ -231,7 +231,7 @@ lemma tsum_proj_toCoeff_eq
   have hmono : ∀ k, negSupp k = N → ‖monomial k w‖ ≤ ‖monomial k w'‖ := by
     intro k hk
     rw [norm_monomial, norm_monomial]
-    refine Finset.prod_le_prod (fun i _ ↦ zpow_nonneg (norm_nonneg _) _) fun i _ ↦ ?_
+    refine Finset.prod_le_prod₀ (fun i _ ↦ zpow_nonneg (norm_nonneg _) _) fun i _ ↦ ?_
     by_cases hi : i ∈ I ∧ i ∉ N
     · have : 0 ≤ k i := not_lt.1 fun h ↦ hi.2 (hk ▸ mem_negSupp.2 h)
       simp only [w', hi, not_false_eq_true, and_self, if_true, Complex.norm_real,

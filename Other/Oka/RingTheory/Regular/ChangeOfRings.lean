@@ -7,6 +7,7 @@ Adapted from https://github.com/chrisflav/oka at commit
 441d02e06e68ba6ebeddd7e0e7240c766c3c3c09 for Mathlib v4.33.1.
 -/
 module
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.Regular.Free
 public import Other.Oka.Algebra.Category.ModuleCat.ProjectiveDimension

@@ -60,7 +60,7 @@ lemma mapGradedHom_apply (p : MvPolynomial (Fin (n + 1)) R) :
 /-- A polynomial lies in the irrelevant ideal iff its constant coefficient vanishes. -/
 lemma mem_irrelevant_iff_coeff_zero {S : Type u} [CommRing S]
     (a : MvPolynomial (Fin (n + 1)) S) :
-    a ∈ HomogeneousIdeal.irrelevant (homogeneousSubmodule (Fin (n + 1)) S) ↔ coeff 0 a = 0 := by
+    a ∈ HomogeneousIdeal.irrelevant (homogeneousSubmodule (Fin (n + 1)) S) ↔ a.coeff 0 = 0 := by
   rw [HomogeneousIdeal.mem_irrelevant_iff, GradedRing.proj_apply]
   exact (congrArg (· = 0) (decomposition.decompose'_apply a 0)).to_iff.trans (by
     rw [homogeneousComponent_zero, C_eq_zero])

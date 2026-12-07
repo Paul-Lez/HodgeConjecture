@@ -451,7 +451,7 @@ lemma exists_germMod_baseMap [G.IsQuasicoherent] (y : analytification.obj (affin
   induction t using TensorProduct.induction_on with
   | zero =>
     obtain ⟨a', b', hy, -⟩ := exists_baseAnOpens_box_subset (O := ⊤) (y := y) trivial
-    exact ⟨a', b', hy, 0, by erw [map_zero, germMod_zero, map_zero]⟩
+    exact ⟨a', b', hy, 0, by erw [map_zero, germMod_zero]; exact (LinearEquiv.map_zero e.symm).symm⟩
   | tmul r n =>
     obtain ⟨c, t, rfl⟩ := exists_germMod_eq_smul G _ n
     obtain ⟨a', b', hy, -, f, hf⟩ := exists_germ_baseAnRingHom (O := ⊤) (y := y) trivial
@@ -473,7 +473,8 @@ lemma exists_germMod_baseMap [G.IsQuasicoherent] (y : analytification.obj (affin
           ((analytificationπLRS (affineSpace.{u} m)).stalkMap y).hom).unit.app _ (germMod _
           (show (analytificationπLRS (affineSpace.{u} m)).base y ∈
             (⊤ : (affineSpace.{u} m).obj.left.Opens) from trivial) t) := h1
-    rw [map_smul, e.apply_symm_apply, h1', ModuleCat.extendRestrictScalarsAdj_unit_app_apply]
+    refine (LinearEquiv.map_smul e _ _).trans ?_
+    rw [e.apply_symm_apply, h1', ModuleCat.extendRestrictScalarsAdj_unit_app_apply]
     refine (ModuleCat.ExtendScalars.smul_tmul _ _ _ _).trans ?_
     rw [mul_one]
     rw [TensorProduct.tmul_smul, TensorProduct.smul_tmul']
@@ -489,7 +490,7 @@ lemma exists_germMod_baseMap [G.IsQuasicoherent] (y : analytification.obj (affin
       (restrictOka.{u} hle₂).toLinearMap.rTensor (AlgSec G) x₂, ?_⟩
     erw [map_add, germMod_add, germMod_baseMap_restrict hle₁ x₁ hy,
       germMod_baseMap_restrict hle₂ x₂ hy, hx₁, hx₂]
-    exact (map_add e.symm t₁ t₂).symm
+    exact (LinearEquiv.map_add e.symm t₁ t₂).symm
 
 
 /-- The open of `ℂᵐ` of the coordinates of the points of an open `W` of `(𝔸ᵐ)^an`. -/

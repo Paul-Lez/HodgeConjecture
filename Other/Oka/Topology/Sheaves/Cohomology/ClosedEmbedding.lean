@@ -7,9 +7,10 @@ Adapted from https://github.com/chrisflav/oka at commit
 441d02e06e68ba6ebeddd7e0e7240c766c3c3c09 for Mathlib v4.33.1.
 -/
 module
+public import Mathlib.Algebra.Category.Grp.Zero
+public import Other.Oka.Algebra.Category.ModuleCat.Sheaf.Stalk
 public import Other.Oka.Topology.Sheaves.Cohomology.MayerVietoris
 public import Other.Oka.Topology.Sheaves.Cohomology.Pullback
-public import Other.Oka.Algebra.Category.ModuleCat.Sheaf.Stalk
 
 /-!
 # Pushforward of abelian sheaves along a closed embedding
@@ -126,7 +127,7 @@ theorem map_exact_pushforwardAb (hf : IsClosedEmbedding f) (S : ShortComplex (Ab
 /-- Pushforward along a closed embedding preserves finite limits and finite colimits. -/
 theorem preservesFiniteLimitsAndColimits_pushforwardAb (hf : IsClosedEmbedding f) :
     PreservesFiniteLimits (pushforwardAb f) ∧ PreservesFiniteColimits (pushforwardAb f) :=
-  ((Functor.exact_tfae (pushforwardAb f)).out 1 3).1 (map_exact_pushforwardAb hf)
+  ((Functor.exact_tfae (pushforwardAb f)).out 2 4).1 (map_exact_pushforwardAb hf)
 
 /-- **Pushforward along a closed embedding preserves finite colimits.** -/
 theorem preservesFiniteColimits_pushforwardAb (hf : IsClosedEmbedding f) :

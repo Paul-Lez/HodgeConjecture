@@ -10,6 +10,7 @@ module
 
 public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.RingTheory.Localization.Submodule
+public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Other.Oka.RingTheory.LocalProperties.ProjectiveDimension
 
 /-!

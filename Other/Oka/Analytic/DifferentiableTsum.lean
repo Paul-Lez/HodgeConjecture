@@ -115,7 +115,7 @@ theorem differentiableOn_tsum_of_locally_summable {ι : Type*} [Countable ι] {m
         ∏ i, (ρ - ‖y i‖)⁻¹ := by
       intro θ
       rw [norm_prod]
-      refine Finset.prod_le_prod (fun i _ ↦ norm_nonneg _) fun i _ ↦ ?_
+      refine Finset.prod_le_prod₀ (fun i _ ↦ norm_nonneg _) fun i _ ↦ ?_
       rw [norm_inv]
       have h2 := norm_sub_norm_le (torusMap (0 : Fin m → ℂ) (fun _ ↦ ρ) θ i) (y i)
       rw [hnorm] at h2

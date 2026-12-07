@@ -2019,7 +2019,7 @@ lemma coeff_lambda_rename_prepEmb (P : MvPowerSeries (Fin (n + 1)) ℂ) (j : Fin
       simp only [Fin.val_castSucc, Fin.val_castAdd, Fin.val_natAdd] at hval
       exact absurd hval (by have := i.isLt; omega)
   have hval := DFunLike.congr_fun he ((Fin.natAdd n j).castSucc)
-  rw [Finsupp.mapDomain_notin_range _ _ hnotmem, Finsupp.add_apply,
+  rw [Finsupp.mapDomain_of_notMem_range _ _ hnotmem, Finsupp.add_apply,
     Finsupp.single_eq_same] at hval
   omega
 
@@ -3366,10 +3366,10 @@ theorem MvPowerSeries.exists_direction {p : ℕ}
     ∑ e ∈ degFinset (Fin (n + 1)) (k i), MvPolynomial.monomial e (coeff e (P i)) with hhp
   have hh : ∀ i, hpol i ≠ 0 := by
     intro i hzero
-    have h3 := congrArg (MvPolynomial.coeff (D i)) hzero
+    have h3 := congrArg (fun p : MvPolynomial (Fin (n + 1)) ℂ ↦ p.coeff (D i)) hzero
     rw [hhp] at h3
     simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
-      MvPolynomial.coeff_zero] at h3
+      AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h3
     rw [Finset.sum_ite_eq' (degFinset (Fin (n + 1)) (k i)) (D i)
       (fun e ↦ coeff e (P i))] at h3
     rw [if_pos (self_mem_degFinset (D i))] at h3

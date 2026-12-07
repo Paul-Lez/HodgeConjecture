@@ -68,7 +68,7 @@ theorem exists_incl_sub_mul_mem {W : (LocalOkaRing (Fin n))[X]}
       (Ideal.Quotient.factorₐ (LocalOkaRing (Fin n)) hle).toLinearMap
       (Ideal.Quotient.factor_surjective hle)
   have hint : IsIntegral (LocalOkaRing (Fin n)) (Ideal.Quotient.mk P g) :=
-    Algebra.IsIntegral.isIntegral _
+    IsIntegral.of_finite _ _
   have hne : Ideal.Quotient.mk P g ≠ 0 := by rwa [Ne, Ideal.Quotient.eq_zero_iff_mem]
   have hlt := Ideal.comap_lt_comap_of_integral_mem_sdiff (R := LocalOkaRing (Fin n))
     (I := (⊥ : Ideal (LocalOkaRing (Fin (n + 1)) ⧸ P)))

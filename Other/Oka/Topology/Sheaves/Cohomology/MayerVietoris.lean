@@ -96,14 +96,12 @@ theorem extComparison_bijective
         simp only [AddMonoidHom.coe_comp, Function.comp_apply, extComparison_apply,
           AddCommGrpCat.hom_ofHom, Ext.postcomp, AddMonoidHom.flip_apply,
           Ext.bilinearComp_apply_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
-        erw [AddMonoidHom.flip_apply, Ext.bilinearComp_apply_apply]
         exact Ext.comp_assoc_of_third_deg_zero _ _ _ _)
       (by
         ext x
         simp only [AddMonoidHom.coe_comp, Function.comp_apply, extComparison_apply,
           AddCommGrpCat.hom_ofHom, Ext.postcomp, AddMonoidHom.flip_apply,
           Ext.bilinearComp_apply_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_extClass]
-        erw [AddMonoidHom.flip_apply, Ext.bilinearComp_apply_apply]
         exact Ext.comp_assoc _ _ _ (zero_add n) rfl (by omega))
       ((ShortComplex.ab_exact_iff_function_exact _).mp
         (Ext.covariant_sequence_exact₃' Z hS n (n + 1) rfl))

@@ -94,13 +94,12 @@ lemma toLaurent_apply (p : MvPolynomial ι R) : toLaurent ι R p = mapDomain exp
 
 lemma coeff_toLaurent_expInt (p : MvPolynomial ι R) (e : ι →₀ ℕ) :
     (toLaurent ι R p).coeff (expInt e) = p.coeff e := by
-  rw [toLaurent_apply, coeff_mapDomain, Finsupp.mapDomain_apply expInt_injective]
-  rfl
+  rw [toLaurent_apply, coeff_mapDomain, Finsupp.mapDomain_apply_of_injective expInt_injective]
 
 lemma coeff_toLaurent_eq_zero (p : MvPolynomial ι R) {a : ι →₀ ℤ} (ha : ¬ ∀ j, 0 ≤ a j) :
     (toLaurent ι R p).coeff a = 0 := by
   rw [toLaurent_apply, coeff_mapDomain]
-  exact Finsupp.mapDomain_notin_range _ _ (mem_range_expInt.not.mpr ha)
+  exact Finsupp.mapDomain_of_notMem_range _ _ (mem_range_expInt.not.mpr ha)
 
 lemma toLaurent_injective : Function.Injective (toLaurent ι R) := by
   intro p q h

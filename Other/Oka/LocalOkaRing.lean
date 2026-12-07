@@ -310,7 +310,7 @@ omit [Fintype ι] in
 lemma norm_evalMonomial_le (h : ∀ i, ‖x i‖ ≤ ‖y i‖) (d : ι →₀ ℕ) :
     ‖evalMonomial d x‖ ≤ ‖evalMonomial d y‖ := by
   simp only [evalMonomial, Finsupp.prod, norm_prod, norm_pow]
-  exact Finset.prod_le_prod (fun i _ ↦ by positivity)
+  exact Finset.prod_le_prod₀ (fun i _ ↦ by positivity)
     fun i _ ↦ pow_le_pow_left₀ (norm_nonneg _) (h i) _
 
 omit [Fintype ι] in
@@ -424,7 +424,7 @@ lemma norm_monomialCMM_le (d : ι →₀ ℕ) (n : ℕ) : ‖monomialCMM d n‖ 
     rw [one_mul, ContinuousMultilinearMap.compContinuousLinearMap_apply,
       ContinuousMultilinearMap.mkPiAlgebra_apply, norm_prod]
     simp only [ContinuousLinearMap.proj_apply]
-    exact Finset.prod_le_prod (fun _ _ ↦ norm_nonneg _) fun k _ ↦ norm_le_pi_norm _ _
+    exact Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun k _ ↦ norm_le_pi_norm _ _
   · simp
 
 variable (P) in
@@ -571,7 +571,7 @@ lemma norm_fpsCoeff_le (p : FormalMultilinearSeries ℂ (ι → ℂ) ℂ) (n : �
   refine Finset.sum_le_sum fun s _ ↦ ?_
   refine ((p n).le_opNorm _).trans ?_
   refine mul_le_of_le_one_right (norm_nonneg _) ?_
-  exact Finset.prod_le_one (fun _ _ ↦ norm_nonneg _) fun k _ ↦ norm_basisVec_le _
+  exact Finset.prod_le_one₀ (fun _ _ ↦ norm_nonneg _) fun k _ ↦ norm_basisVec_le _
 
 lemma sum_card_fibers (n : ℕ) :
     ∑ d ∈ degFinset ι n, ((tupleFinset n d).card : ℝ) = (Fintype.card ι : ℝ) ^ n := by
@@ -584,7 +584,7 @@ lemma norm_evalMonomial_le_pow {ρ : ℝ} {y : ι → ℂ} (hy : ‖y‖ ≤ ρ)
     (hd : d ∈ degFinset ι n) : ‖evalMonomial d y‖ ≤ ρ ^ n := by
   have h1 : ∀ i, ‖y i‖ ≤ ρ := fun i ↦ (norm_le_pi_norm y i).trans hy
   rw [norm_evalMonomial, ← mem_degFinset.mp hd, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun i _ ↦ by positivity)
+  exact Finset.prod_le_prod₀ (fun i _ ↦ by positivity)
     fun i _ ↦ pow_le_pow_left₀ (norm_nonneg _) (h1 i) _
 
 /-- Absolute convergence can be checked after regrouping by total degree. -/
@@ -808,9 +808,10 @@ theorem eq_zero_of_represents_zero [Finite ι] {R : MvPowerSeries ι ℂ} (hR : 
     refine MvPolynomial.funext fun y ↦ ?_
     rw [map_zero, map_sum]
     simpa [MvPolynomial.eval_monomial, evalMonomial] using hall (∑ i, d i) y
-  have h3 := congrArg (MvPolynomial.coeff d) hΦ
+  have h3 := congrArg (fun p : MvPolynomial ι ℂ ↦ p.coeff d) hΦ
   rw [MvPolynomial.coeff_sum] at h3
-  simp only [MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero] at h3
+  simp only [MvPolynomial.coeff_monomial, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+    Pi.zero_apply] at h3
   rw [Finset.sum_ite_eq' (degFinset ι (∑ i, d i)) d (fun e ↦ coeff e R)] at h3
   rw [if_pos (self_mem_degFinset d)] at h3
   simpa using h3
@@ -1074,7 +1075,7 @@ lemma coeff_eval₂AlgHom_rename (Q : (MvPowerSeries τ R)[X]) (e : τ →₀ �
       (Polynomial.eval₂AlgHom (rename f) (X i) (fun _ ↦ Commute.all _ _) Q) =
         coeff e (Q.coeff k) := by
   have hD : ∀ x : τ →₀ ℕ, Finsupp.mapDomain f x i = 0 := fun x ↦
-    Finsupp.mapDomain_notin_range x i hi
+    Finsupp.mapDomain_of_notMem_range x i hi
   induction Q using Polynomial.induction_on' with
   | add p q hp hq => simp only [map_add, Polynomial.coeff_add, hp, hq]
   | monomial k' a =>

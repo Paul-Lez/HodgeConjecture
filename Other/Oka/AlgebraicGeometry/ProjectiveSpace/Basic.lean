@@ -213,11 +213,11 @@ noncomputable def UIIsoSpec (i : Fin (n + 1)) (I : Finset (Fin (n + 1))) (hi : i
     { hom := Spec.map (CommRingCat.ofHom (awayProdXEquiv R i I hi).toRingHom)
       inv := Spec.map (CommRingCat.ofHom (awayProdXEquiv R i I hi).symm.toRingHom)
       hom_inv_id := by
-        rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← RingEquiv.toRingHom_trans,
-          RingEquiv.symm_trans_self, RingEquiv.toRingHom_refl, CommRingCat.ofHom_id, Spec.map_id]
+        rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, RingEquiv.toRingHom_comp_symm_toRingHom,
+          CommRingCat.ofHom_id, Spec.map_id]
       inv_hom_id := by
-        rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← RingEquiv.toRingHom_trans,
-          RingEquiv.self_trans_symm, RingEquiv.toRingHom_refl, CommRingCat.ofHom_id, Spec.map_id] }
+        rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, RingEquiv.symm_toRingHom_comp_toRingHom,
+          CommRingCat.ofHom_id, Spec.map_id] }
 
 /-- `UIIsoSpec` is compatible with the chart: the inclusion `UI I ⊆ ℙₒ(n; R)` is
 `Spec R[Y][1/f] ⟶ Spec R[Y] ⟶ ℙₒ(n; R)`. -/

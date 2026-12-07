@@ -64,7 +64,7 @@ vanish. The induction is `MvPolynomial.induction_on`, so no monomial expansion a
 `classical`; the statement needs no `DecidableEq σ` and the `unusedDecidableInType` linter is
 what says so. -/
 theorem coeff_single_one_taylorAlgHom (z : σ → R) (i : σ) (p : MvPolynomial σ R) :
-    coeff (Finsupp.single i 1) (taylorAlgHom z p) = eval z (pderiv i p) := by
+    (taylorAlgHom z p).coeff (Finsupp.single i 1) = eval z (pderiv i p) := by
   classical
   induction p using MvPolynomial.induction_on with
   | C a =>
@@ -72,8 +72,9 @@ theorem coeff_single_one_taylorAlgHom (z : σ → R) (i : σ) (p : MvPolynomial 
       exact if_neg fun h ↦ by simpa using h.symm
   | add p q hp hq => simp [hp, hq]
   | mul_X p j hp =>
-      rw [map_mul, taylorAlgHom_X, mul_add, coeff_add, coeff_mul_X', mul_comm _ (C (z j)),
-        coeff_C_mul, hp, pderiv_mul, map_add, eval_mul, eval_mul, eval_X]
+      rw [map_mul, taylorAlgHom_X, mul_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+        coeff_mul_X', mul_comm _ (C (z j)), coeff_C_mul, hp, pderiv_mul, map_add, eval_mul,
+        eval_mul, eval_X]
       by_cases h : j = i
       · subst h
         rw [if_pos (by simp), tsub_self, ← constantCoeff_eq, constantCoeff_taylorAlgHom,

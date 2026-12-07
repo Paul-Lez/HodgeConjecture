@@ -142,7 +142,7 @@ theorem mem_range_uliftCastSuccEmb {m : ULift.{u} (Fin (n + 1))}
   obtain ⟨m₀⟩ := m
   have h : m₀ ≠ Fin.last n := fun h ↦ hm (by rw [h])
   obtain ⟨k, hk⟩ := Fin.exists_castSucc_eq.2 h
-  exact ⟨ULift.up k, ULift.ext _ _ hk⟩
+  exact ⟨ULift.up k, ULift.ext hk⟩
 
 /-! ### The hypersurface, as a level set -/
 

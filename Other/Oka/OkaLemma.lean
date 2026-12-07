@@ -173,10 +173,11 @@ lemma mapDomain_finInit_add_single_last (u : Fin (n + 1) →₀ ℕ) :
   ext j
   induction j using Fin.lastCases with
   | last =>
-    rw [Finsupp.add_apply, Finsupp.mapDomain_notin_range _ _ (by simp),
+    rw [Finsupp.add_apply, Finsupp.mapDomain_of_notMem_range _ _ (by simp),
       Finsupp.single_eq_same, zero_add]
   | cast i =>
-    rw [Finsupp.add_apply, Finsupp.mapDomain_apply (Fin.castSucc_injective n), finInit_apply]
+    rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (Fin.castSucc_injective n),
+      finInit_apply]
     simp [(Fin.castSucc_lt_last i).ne]
 
 /-- The coefficients of `MvPowerSeries.fromPolynomial' Q` at an arbitrary exponent. -/

@@ -286,7 +286,7 @@ variable {n : ℕ}
 projection `ℂ^(n+1) ⟶ ℂ^n` of complex analytic spaces. -/
 def uliftCastSuccEmb (n : ℕ) : ULift.{u} (Fin n) ↪ ULift.{u} (Fin (n + 1)) where
   toFun j := ULift.up j.down.castSucc
-  inj' _ _ h := ULift.ext _ _ (Fin.castSucc_injective n (ULift.up.inj h))
+  inj' _ _ h := ULift.ext (Fin.castSucc_injective n (ULift.up.inj h))
 
 /-- **The projection `ℂ^(n+1) ⟶ ℂ^n` forgetting the last coordinate, as a morphism of complex
 analytic spaces.** -/

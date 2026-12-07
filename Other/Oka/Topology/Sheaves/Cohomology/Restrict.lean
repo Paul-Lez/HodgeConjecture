@@ -153,13 +153,14 @@ lemma isEmpty_or_isTerminal_costructuredArrow (W : (Opens X)ᵒᵖ) :
 /-- Restriction along an open embedding preserves injective sheaves. -/
 instance preservesInjectiveObjects_restrictAb : (restrictAb hf).PreservesInjectiveObjects := by
   have := hf.functor_isContinuous
-  have := Functor.lan_preservesMonomorphisms_of_isTerminal hf.isOpenMap.functor.op
+  have hlan := Functor.lan_preservesMonomorphisms_of_isTerminal hf.isOpenMap.functor.op
     AddCommGrpCat.{u} (isEmpty_or_isTerminal_costructuredArrow hf)
   have : (Functor.sheafPullbackConstruction.sheafPullback hf.isOpenMap.functor
       AddCommGrpCat.{u} (Opens.grothendieckTopology Y)
       (Opens.grothendieckTopology X)).PreservesMonomorphisms := by
     unfold Functor.sheafPullbackConstruction.sheafPullback
-    infer_instance
+    exact @Functor.preservesMonomorphisms_comp _ _ _ _ _ _ _ _ inferInstance
+      (@Functor.preservesMonomorphisms_comp _ _ _ _ _ _ _ _ hlan inferInstance)
   exact Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous hf.isOpenMap.functor
       AddCommGrpCat.{u} (Opens.grothendieckTopology Y) (Opens.grothendieckTopology X))
