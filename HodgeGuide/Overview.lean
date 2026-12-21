@@ -160,15 +160,12 @@ settled for a trivial reason, since such a variety is a single point.
 
 See {ref "what-is-proved"}[What the repository proves about the statement] for the declarations.
 
-Three classical facts about the construction are not formalized. None is needed to state the
-conjecture, but they are needed for the usual equivalent formulations, and the first is what
-stands between the two cases above and the general one.
+Three classical properties of the cycle construction remain to be formalized.
 
-* Cohomological purity: $`H^{2p}_Z(X;\mathbb Q)` is the line on the fundamental class, so that
-  forgetting support is injective on it and $`\operatorname{cl}_X(Z)\ne0` for every subvariety
-  $`Z`. The normalized local section the class is built from is proved nonzero for every
-  component; purity is what would carry that through to ordinary cohomology. Without it the span
-  $`A^p(X)` is not known to be as large as the classes generating it suggest.
+* Nonvanishing after forgetting support. For each integral component $`Z` of codimension $`p`,
+  the additive group $`H^{2p}_Z(X;\mathbb Q)` is identified with $`\mathbb Q`, with the supported
+  class corresponding to $`1`. It remains to prove in positive codimension that this class has
+  nonzero image in $`H^{2p}(X;\mathbb Q)`.
 * The class of a subvariety is a Hodge class:
   $`\operatorname{cl}_X(Z)\in\operatorname{Hdg}^p(X,\mathbb Q)`. This is the reverse inclusion,
   and it is what would turn the statement into the usual equality.
