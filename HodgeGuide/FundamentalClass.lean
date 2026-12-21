@@ -5,8 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import VersoManual
 import HodgeConjecture.Mathlib.CategoryTheory.Sites.SheafCohomology.Pair
 import Other.AlgebraicGeometry.Hodge.CodimensionZeroNonvanishing
+import Other.AlgebraicGeometry.Cycle.Component.SupportedPurity
 import Other.AlgebraicGeometry.Cycle.Component.SmoothSupportCoclassSection
 import Other.AlgebraicGeometry.Cycle.FundamentalClass
+import Other.AlgebraicGeometry.Cycle.SmoothPair.StalkPurity
 import Other.LinearAlgebra.HodgeStructure
 
 open Verso.Genre Manual
@@ -53,18 +55,20 @@ that must be proved. Step 1 builds a section, Step 2 proves the comparison and a
 Step 3 forgets the support.
 
 Near a point of $`Z_{\mathrm{reg}}`, holomorphic coordinates identify the pair $`(X,Z)` with
-$`(\mathbb C^d,\mathbb C^{d-p})`. Classically the stalk of $`\mathcal H^{2p}_Z` at such a point is
-one-dimensional and the stalks of $`\mathcal H^n_Z` vanish for $`n\ne2p`; the complex structure
-orients the normal directions, and the orientation singles out a generator of that stalk, the Thom
-class of the normal bundle. The vanishing off degree $`2p` is proved here, over all of
-$`X(\mathbb C)\setminus Z_{\mathrm{sing}}(\mathbb C)`, and Step 2 uses it. One-dimensionality in
-degree $`2p` is the ambient purity that is not formalized; see
-{ref "scope-and-status"}[Scope and status].
+$`(\mathbb C^d,\mathbb C^{d-p})`. For a smooth closed immersion of complex codimension $`p`,
+the relative cohomology stalk vanishes off the image and in degrees other than $`2p`.
+At each point of the image the degree-$`2p` stalk is additively isomorphic to $`\mathbb Q`.
+The isomorphism sends $`1` to the germ of the section constructed in Step 1.
 
-The choice of generator is the essential point, and it is why the construction does not rest on
-ambient purity. Purity would fix a line in the stalk, but a cycle class map needs the one generator
-of that line that has multiplicity one. The formalization selects that generator chart by chart
-from the complex orientation, without needing to know that the stalk is no larger than the line.
+```lean
+#check smoothClosedSupportStalkEquiv
+#check smoothClosedSupportStalkEquiv_one
+#check smoothClosedSupportStalk_nontrivial_iff
+```
+
+The proof computes relative cohomology on a cofinal family of normal neighborhoods.
+This calculates the stalks for the smooth closed immersion used in Step 1.
+Step 2 uses connectedness to compute the global group $`H^{2p}_Z(X;\mathbb Q)`.
 
 Local homology fixes the normalization, and it enters at one precise place. The generator of a
 chart is *defined* as the unique relative cohomology class pairing to one with the local
@@ -166,7 +170,7 @@ in every codimension: the normalization does not silently produce zero anywhere.
 
 Whether the resulting class in *ordinary* cohomology is nonzero is a different question, because
 forgetting support may kill it. That step is settled only for the generic point, at the end of
-this chapter, and in general it is cohomological purity; see
+this chapter. For the remaining question, see
 {ref "what-is-proved"}[What the repository proves about the statement].
 
 # Step 2: from sections on the smooth locus to a global class
@@ -247,6 +251,23 @@ example :
     CycleComponentSupportedCohomology X x p :=
   (cycleComponentSupportedClassNormalizationIso X x hx).symm.toAddMonoidHom
     (cycleComponentSmoothSupportCoclassSection X x hx)
+```
+
+The smooth locus of an integral component has connected complex points. On this locus,
+each section has a rational coefficient relative to the normalized germ. The coefficient is
+locally constant. Indeed, after clearing denominators, equality to a fixed rational number
+is equality of two germs, which holds on an open set. Connectedness makes the coefficient
+constant. Every rational coefficient occurs because multiplication by a positive integer
+is bijective on all stalks and hence on global sections.
+
+The normalization isomorphism therefore identifies the additive group
+$`H^{2p}_Z(X;\mathbb Q)` with $`\mathbb Q`, even when $`Z` is singular.
+The class constructed in this step corresponds to $`1`.
+
+```lean
+#check cycleComponentSupportedClassEquiv
+#check cycleComponentSupportedClassEquiv_one
+#check cycleComponentSupportedInjectiveClass_ne_zero
 ```
 
 # Step 3: from support to ordinary cohomology

@@ -87,6 +87,7 @@ public import Other.AlgebraicGeometry.Cycle.Component.PointPurity
 public import Other.AlgebraicGeometry.Cycle.Component.RegularImmersion
 public import Other.AlgebraicGeometry.Cycle.Component.SmoothSupportCoclassSection
 public import Other.AlgebraicGeometry.Cycle.Component.SmoothSupportOpenImage
+public import Other.AlgebraicGeometry.Cycle.Component.SupportedPurity
 public import Other.AlgebraicGeometry.Cycle.FundamentalClass
 public import Other.AlgebraicGeometry.Cycle.Local.LocalHomology
 public import Other.AlgebraicGeometry.Cycle.Local.Purity
@@ -97,8 +98,10 @@ public import Other.AlgebraicGeometry.Cycle.SmoothPair.CoclassNonzero
 public import Other.AlgebraicGeometry.Cycle.SmoothPair.CoclassOverlap
 public import Other.AlgebraicGeometry.Cycle.SmoothPair.CoclassRestrictionNonzero
 public import Other.AlgebraicGeometry.Cycle.SmoothPair.CoclassSection
+public import Other.AlgebraicGeometry.Cycle.SmoothPair.GlobalPurity
 public import Other.AlgebraicGeometry.Cycle.SmoothPair.PointCoclassSection
 public import Other.AlgebraicGeometry.Cycle.SmoothPair.PointPurity
+public import Other.AlgebraicGeometry.Cycle.SmoothPair.StalkPurity
 public import Other.AlgebraicGeometry.Cycle.Support
 public import Other.AlgebraicGeometry.Hodge.CodimensionZero
 public import Other.AlgebraicGeometry.Hodge.CodimensionZeroComparison
@@ -133,6 +136,7 @@ public import Other.AlgebraicTopology.Sheaf.HomologySection
 public import Other.AlgebraicTopology.Sheaf.MapOfLocalStalks
 public import Other.AlgebraicTopology.Sheaf.OpenRestrictedLowestCohomology
 public import Other.AlgebraicTopology.Sheaf.OpenRestrictionStalk
+public import Other.AlgebraicTopology.Sheaf.RationalSections
 public import Other.AlgebraicTopology.Singular.BorelMoore
 public import Other.AlgebraicTopology.Singular.Cap.AmbientSheaf
 public import Other.AlgebraicTopology.Singular.Cap.Naturality
@@ -173,6 +177,7 @@ public import Other.AlgebraicTopology.Support.DerivedSectionsShift
 public import Other.AlgebraicTopology.Support.FlasqueComparison
 public import Other.AlgebraicTopology.Support.ForgetSupport
 public import Other.AlgebraicTopology.Support.NestedLocalization
+public import Other.AlgebraicTopology.Support.NormalStalk
 public import Other.AlgebraicTopology.Support.RelativeCohomologyGerm
 public import Other.AlgebraicTopology.Support.RelativeCohomologyOpenTransport
 public import Other.AlgebraicTopology.Support.RestrictionFiber
