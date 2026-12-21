@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import VersoManual
 import HodgeConjecture.Mathlib.CategoryTheory.Sites.SheafCohomology.Pair
 import Other.AlgebraicGeometry.Hodge.CodimensionZeroNonvanishing
+import Other.AlgebraicGeometry.Cycle.Component.SupportedPurity
 import Other.AlgebraicGeometry.Cycle.Component.SmoothSupportCoclassSection
 import Other.AlgebraicGeometry.Cycle.FundamentalClass
 import Other.AlgebraicGeometry.Cycle.SmoothPair.StalkPurity
@@ -67,7 +68,7 @@ The isomorphism sends $`1` to the germ of the section constructed in Step 1.
 
 The proof computes relative cohomology on a cofinal family of normal neighborhoods.
 This calculates the stalks for the smooth closed immersion used in Step 1.
-The structure of the global group $`H^{2p}_Z(X;\mathbb Q)` is a separate question.
+Step 2 uses connectedness to compute the global group $`H^{2p}_Z(X;\mathbb Q)`.
 
 Local homology fixes the normalization, and it enters at one precise place. The generator of a
 chart is *defined* as the unique relative cohomology class pairing to one with the local
@@ -250,6 +251,23 @@ example :
     CycleComponentSupportedCohomology X x p :=
   (cycleComponentSupportedClassNormalizationIso X x hx).symm.toAddMonoidHom
     (cycleComponentSmoothSupportCoclassSection X x hx)
+```
+
+The smooth locus of an integral component has connected complex points. On this locus,
+each section has a rational coefficient relative to the normalized germ. The coefficient is
+locally constant. Indeed, after clearing denominators, equality to a fixed rational number
+is equality of two germs, which holds on an open set. Connectedness makes the coefficient
+constant. Every rational coefficient occurs because multiplication by a positive integer
+is bijective on all stalks and hence on global sections.
+
+The normalization isomorphism therefore identifies the additive group
+$`H^{2p}_Z(X;\mathbb Q)` with $`\mathbb Q`, even when $`Z` is singular.
+The class constructed in this step corresponds to $`1`.
+
+```lean
+#check cycleComponentSupportedClassEquiv
+#check cycleComponentSupportedClassEquiv_one
+#check cycleComponentSupportedInjectiveClass_ne_zero
 ```
 
 # Step 3: from support to ordinary cohomology
